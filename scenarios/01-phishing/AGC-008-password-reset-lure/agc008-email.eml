@@ -1,0 +1,30 @@
+From: "Ashford Grove IT Support" <it-support@ashfordgrove.local>
+To: michael.chen@ashfordgrove.local
+Subject: URGENT: Corporate Active Directory Password Expires in 24 Hours
+Date: Sat, 17 Oct 2026 14:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear Michael Chen,
+
+This is an automated notification from the Ashford Grove IT Infrastructure Security Team.
+
+In compliance with corporate policy POL-SEC-04 (Mandatory 90-Day Password Rotation), your Active Directory domain password for account 'michael.chen' is scheduled to expire in 24 hours.
+
+If your password is not rotated before the expiration window, your account will be automatically locked, and access to corporate email, VPN, ERP, and internal network shares will be suspended.
+
+Please use the secure self-service portal below to rotate your password immediately:
+
+http://10.10.40.10/portal-login?action=reset&user=michael.chen
+
+Instructions:
+1. Access the link above from an internal corporate workstation.
+2. Enter your current Active Directory domain credentials.
+3. Specify and confirm your new corporate passphrase (minimum 12 characters).
+
+If you have questions or require technical assistance, please submit an internal helpdesk ticket.
+
+Regards,
+IT Infrastructure & Identity Operations
+Ashford Grove Corporation
+helpdesk@ashfordgrove.local
