@@ -648,6 +648,18 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 
 ---
 
+## Lab Virtualization & Infrastructure
+
+The entire Ashford Grove SOC environment is deployed on-premises using **Oracle VirtualBox**, featuring an enterprise-grade multi-tier network topology with isolated virtual segments (`LAN-NET`, `DMZ-NET`, `SOC-NET`, and `EXT-SIM-NET`) routed through an OPNsense perimeter firewall:
+
+<p align="center">
+  <img alt="Ashford Grove VirtualBox Lab Environment" src="assets/virtualbox-lab-environment.jpg" width="95%">
+  <br>
+  <em>Figure: Oracle VirtualBox Manager displaying the complete enterprise SOC laboratory virtual machines and multi-adapter network configuration on OPNsense-FW.</em>
+</p>
+
+---
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Use it, adapt it, build on it.
