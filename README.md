@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20in%20progress-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(9%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-83%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-85%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
@@ -28,7 +29,8 @@
   <a href="#analysis-principles">Principles</a> ·
   <a href="#methodology--disclosure">Methodology</a> ·
   <a href="#how-to-reproduce-this-lab">Reproduce</a> ·
-  <a href="#repository-structure">Structure</a>
+  <a href="#repository-structure">Structure</a> ·
+  <a href="#lab-virtualization--infrastructure">Lab Topology</a>
 </p>
 
 ---
@@ -255,12 +257,12 @@ Field-by-field guide: [`docs/03-scenario-template.md`](docs/03-scenario-template
 | `AGC-001` | [Spoofed Display-Name Phishing](scenarios/01-phishing/AGC-001-spoofed-display-name/README.md) | True Positive | High |
 | `AGC-002` | [Lookalike-Domain Phishing](scenarios/01-phishing/AGC-002-lookalike-domain/README.md) | True Positive | High |
 | `AGC-003` | [Credential-Harvesting Link Click](scenarios/01-phishing/AGC-003-credential-harvest-link/README.md) | True Positive | Critical |
-| `AGC-004` | [QR-Code Phishing Indicator](scenarios/01-phishing/AGC-004-qr-code-phish/README.md) | True Positive | Medium |
-| `AGC-005` | [URL-Shortener Redirect Chain](scenarios/01-phishing/AGC-005-url-shortener-redirect/README.md) | True Positive | High |
-| `AGC-006` | [HTML Attachment Redirect Indicator](scenarios/01-phishing/AGC-006-html-attachment-redirect/README.md) | True Positive | High |
+| `AGC-004` | [QR-Code Phishing Indicator](scenarios/01-phishing/AGC-004-qr-code-phish/README.md) | True Positive | Critical |
+| `AGC-005` | [URL-Shortener Redirect Chain](scenarios/01-phishing/AGC-005-url-shortener-redirect/README.md) | True Positive | Critical |
+| `AGC-006` | [HTML Attachment Redirect Indicator](scenarios/01-phishing/AGC-006-html-attachment-redirect/README.md) | True Positive | Critical |
 | `AGC-007` | [Macro Lure Document](scenarios/01-phishing/AGC-007-macro-lure-document/README.md) | True Positive | High |
 | `AGC-008` | [Password-Reset Phishing Lure](scenarios/01-phishing/AGC-008-password-reset-lure/README.md) | True Positive | Critical |
-| `AGC-009` | [OAuth-Consent Phishing Review](scenarios/01-phishing/AGC-009-oauth-consent-phish/README.md) | True Positive (conceptual) | Medium |
+| `AGC-009` | [OAuth-Consent Phishing (Illicit Consent Grant)](scenarios/01-phishing/AGC-009-oauth-consent-phish/README.md) | True Positive | Critical |
 | `AGC-010` | [User-Reported Phishing Triage & Containment](scenarios/01-phishing/AGC-010-user-reported-triage/README.md) | Triage Complete | High |
 
 **02 · Execution** — 8 scenarios
@@ -450,25 +452,25 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 
 | Track | Categories | Scenarios | Outcomes |
 |---|---|--:|---|
-| **Lifecycle** | 12 (Phishing → Impact & Recovery) | 76 | 69 True Positive · 4 True Positive, qualified (probable / conceptual / conditional) · 1 Pipeline Pass · 1 Triage Complete · 1 Recovery Complete |
+| **Lifecycle** | 12 (Phishing → Impact & Recovery) | 76 | 70 True Positive · 3 True Positive, qualified (probable / conditional) · 1 Pipeline Pass · 1 Triage Complete · 1 Recovery Complete |
 | **Capstone** | 1 (Full Attack Chain) | 4 | 4 True Positive, multi-phase |
 | **Judgment** | 3 (FP · Hunting · Insider) | 20 | 8 False Positive / Benign · 3 hunts confirmed, 3 refuted for lack of data · 5 confirmed insider violations · 1 access control working |
-| **Confidence** | | 100 | **21 Critical · 60 High · 13 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
+| **Confidence** | | 100 | **25 Critical · 58 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
 
 **Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) (identical copy at [`MITRE-Mapping/layers/master-coverage.json`](MITRE-Mapping/layers/master-coverage.json)) — import into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 **Per-scenario layers:** [`MITRE-Mapping/layers/`](MITRE-Mapping/layers/) — 99 layers, one per scenario except AGC-076 (recovery closure, no technique); six of them carry no technique because the scenario is a pipeline test or a policy-based insider case.
 
-<details>
-<summary><b>Progress</b> — both phases, real counts</summary>
+<details open>
+<summary><b>Progress</b> — both phases, real counts (updated Dec 2026)</summary>
 
 <br>
 
 | Phase | What it is | Progress |
 |---|---|:--|
 | **Phase one — directed reference pass** | All 100 scenarios executed and documented with Claude Code as a supporting engine under Ali's direction, each report reviewed before publication and carrying its disclosure line | `██████████` 100 / 100 |
-| **Phase two — hand-executed track** | Each scenario re-run by hand, independently, with its own data, methods, and screenshot evidence; the disclosure line is updated when that lands | `░░░░░░░░░░` 0 / 100 |
+| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-009` complete · **83 PNGs** across 9/10 Phishing scenarios) | `█░░░░░░░░░` 9 / 100 |
 
-Phase-two progress is counted from scenario reports whose disclosure line records a hand-executed run — never from intent. See [Methodology & disclosure](#methodology--disclosure).
+Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-009`). See [Methodology & disclosure](#methodology--disclosure).
 
 </details>
 
@@ -479,7 +481,7 @@ Phase-two progress is counted from scenario reports whose disclosure line record
 
 | # | Category | Count | Key techniques |
 |:--|---|--:|---|
-| 01 | Phishing & Initial Access | 10 | T1566.001, T1566.002 |
+| 01 | Phishing & Initial Access | 10 | T1566.001, T1566.002, T1528, T1056.003, T1204.001 / .002 |
 | 02 | Execution | 8 | T1059.001, T1059.003, T1047, T1204.002, T1218.005 |
 | 03 | Persistence | 6 | T1547.001, T1053.005, T1543.003, T1546.003, T1136.001 |
 | 04 | Privilege Escalation | 6 | T1548.002, T1548.003, T1078.002, T1098, T1574.001 |
@@ -617,6 +619,9 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 ├── README.md                          ← you are here
 ├── LICENSE                            MIT
 ├── attack-navigator-layer.json        Master ATT&CK Navigator layer — all 100 scenarios merged
+├── assets/
+│   ├── banner.svg                     Portfolio header banner
+│   └── virtualbox-lab-environment.jpg VirtualBox 10-VM lab topology overview
 ├── docs/
 │   ├── 01-architecture.md             Zones, hosts, addressing, firewall policy, topology diagram
 │   ├── 02-attack-narrative.md         The breach story end-to-end, and why scenarios are numbered as they are
@@ -629,8 +634,8 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
     ├── 00-index.md                    All 100 scenarios: ID, category, verdict, confidence
     └── 01-phishing/ … 16-insider-threat/
         └── AGC-XXX-<name>/
-            ├── README.md              The complete scenario
-            └── screenshots/           Created when phase-two evidence images land (none yet)
+            ├── README.md              The complete scenario report
+            └── screenshots/           Phase-two live forensic evidence images (83 PNGs across AGC-001–AGC-009)
 ```
 
 ---

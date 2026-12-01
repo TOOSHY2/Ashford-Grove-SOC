@@ -7,12 +7,12 @@ All 100 scenarios (AGC-001 – AGC-100), by ID. Verdict and confidence are copie
 | `AGC-001` | Phishing & Initial Access | [`AGC-001-spoofed-display-name`](01-phishing/AGC-001-spoofed-display-name/README.md) | True Positive | High |
 | `AGC-002` | Phishing & Initial Access | [`AGC-002-lookalike-domain`](01-phishing/AGC-002-lookalike-domain/README.md) | True Positive | High |
 | `AGC-003` | Phishing & Initial Access | [`AGC-003-credential-harvest-link`](01-phishing/AGC-003-credential-harvest-link/README.md) | True Positive | Critical |
-| `AGC-004` | Phishing & Initial Access | [`AGC-004-qr-code-phish`](01-phishing/AGC-004-qr-code-phish/README.md) | True Positive | Medium |
-| `AGC-005` | Phishing & Initial Access | [`AGC-005-url-shortener-redirect`](01-phishing/AGC-005-url-shortener-redirect/README.md) | True Positive | High |
-| `AGC-006` | Phishing & Initial Access | [`AGC-006-html-attachment-redirect`](01-phishing/AGC-006-html-attachment-redirect/README.md) | True Positive | High |
+| `AGC-004` | Phishing & Initial Access | [`AGC-004-qr-code-phish`](01-phishing/AGC-004-qr-code-phish/README.md) | True Positive | Critical |
+| `AGC-005` | Phishing & Initial Access | [`AGC-005-url-shortener-redirect`](01-phishing/AGC-005-url-shortener-redirect/README.md) | True Positive | Critical |
+| `AGC-006` | Phishing & Initial Access | [`AGC-006-html-attachment-redirect`](01-phishing/AGC-006-html-attachment-redirect/README.md) | True Positive | Critical |
 | `AGC-007` | Phishing & Initial Access | [`AGC-007-macro-lure-document`](01-phishing/AGC-007-macro-lure-document/README.md) | True Positive | High |
 | `AGC-008` | Phishing & Initial Access | [`AGC-008-password-reset-lure`](01-phishing/AGC-008-password-reset-lure/README.md) | True Positive | Critical |
-| `AGC-009` | Phishing & Initial Access | [`AGC-009-oauth-consent-phish`](01-phishing/AGC-009-oauth-consent-phish/README.md) | True Positive (conceptual) | Medium |
+| `AGC-009` | Phishing & Initial Access | [`AGC-009-oauth-consent-phish`](01-phishing/AGC-009-oauth-consent-phish/README.md) | True Positive | Critical |
 | `AGC-010` | Phishing & Initial Access | [`AGC-010-user-reported-triage`](01-phishing/AGC-010-user-reported-triage/README.md) | Triage Complete | High |
 | `AGC-011` | Execution | [`AGC-011-browser-spawns-script`](02-execution/AGC-011-browser-spawns-script/README.md) | True Positive | High |
 | `AGC-012` | Execution | [`AGC-012-office-spawns-powershell`](02-execution/AGC-012-office-spawns-powershell/README.md) | True Positive | Critical |
@@ -111,8 +111,8 @@ All 100 scenarios (AGC-001 – AGC-100), by ID. Verdict and confidence are copie
 
 | Verdict family | Count | Scenarios |
 |---|---:|---|
-| True Positive | 73 | AGC-001 – AGC-080 (73) |
-| True Positive — qualified (Probable / conceptual / conditional) | 4 | AGC-009, AGC-034, AGC-036, AGC-054 |
+| True Positive | 74 | AGC-001 – AGC-080 (74) |
+| True Positive — qualified (Probable / conditional) | 3 | AGC-034, AGC-036, AGC-054 |
 | False Positive / Benign | 8 | AGC-081 – AGC-088 (8) |
 | Hunt — hypothesis confirmed | 3 | AGC-089, AGC-090, AGC-094 |
 | Hunt — hypothesis refuted (data unavailable in lab) | 3 | AGC-091, AGC-092, AGC-093 |
@@ -127,8 +127,8 @@ All 100 scenarios (AGC-001 – AGC-100), by ID. Verdict and confidence are copie
 
 | Level | Count |
 |---|---:|
-| Critical | 21 |
-| High | 60 |
-| Medium | 13 |
+| Critical | 25 |
+| High | 58 |
+| Medium | 11 |
 | Not rated — threat hunts report a hypothesis outcome, not a confidence level | 6 |
 | **Total** | **100** |
