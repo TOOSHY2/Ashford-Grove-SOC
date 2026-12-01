@@ -1,0 +1,35 @@
+From: Enterprise App Integrations <integrations@ashfordgrove-apps.net>
+To: Michael Chen <michael.chen@ashfordgrove.local>
+Subject: Action Required: Connect Ashford Grove AI Meeting & Document Assistant
+Date: Tue, 01 Dec 2026 05:30:00 +0300
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Message-ID: <oauth-invite-20261201-9941@ashfordgrove-apps.net>
+X-Originating-IP: [10.10.40.10]
+
+Hello Michael,
+
+IT Operations has rolled out the new "Ashford Grove AI Meeting & Document Assistant"
+to automatically summarize executive meetings, sync action items to your calendar,
+and index shared Q4 project documents.
+
+Your department (Finance & Operations) has been enabled for early onboarding.
+No password is required — simply authorize the application using your existing
+Ashford Grove Single Sign-On (SSO) identity:
+
+Authorize Application:
+http://10.10.40.10/portal-login?app=ai-scheduler&scope=Mail.Read+Files.Read.All+Calendars.Read+offline_access
+
+Requested Application Permissions:
+- Read your email messages (Mail.Read)
+- Access shared files and documents (Files.Read.All)
+- Read your calendar events (Calendars.Read)
+- Maintain background sync access (offline_access)
+
+Please complete authorization before 17:00 UTC today to ensure your Q4 meeting
+notes are synced automatically.
+
+Best regards,
+Enterprise App Integrations Team
+Ashford Grove Digital Workplace
+integrations@ashfordgrove-apps.net

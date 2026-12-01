@@ -1,16 +1,18 @@
 {
-    "name": "AGC-009 — OAuth-Consent Phishing",
+    "name": "AGC-009 — OAuth-Consent Phishing (Illicit Consent Grant)",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-009: OAuth consent phishing — conceptual simulation. Verdict: True Positive (conceptual), Confidence: Medium.",
+    "description": "Manual Execution & Multi-Layer Telemetry Triangulation by Ali (TOOSHY2). | AGC-009: OAuth-Consent Phishing / Illicit Consent Grant. Lookalike integration email (agc009-email.eml from integrations@ashfordgrove-apps.net) lured michael.chen to a spoofed Ashford Grove Capital OAuth 2.0 consent page on 10.10.40.10/portal-login. Victim clicked Accept & Authorize, granting Mail.Read, Files.Read.All, Calendars.Read, and offline_access to unverified app ai-scheduler-assistant without entering a password. Correlated across OPNsense firewall pass (P14-RuleA, rulenr 121 at 04:26:04), attacker sink logs (captured-creds.log at 04:26:02Z), and Wazuh agent baseline. Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
-            "Linux"
+            "Linux",
+            "SaaS",
+            "Identity Provider"
         ]
     },
     "sorting": 0,
@@ -28,13 +30,57 @@
         {
             "techniqueID": "T1528",
             "tactic": "credential-access",
-            "color": "#ff6666ff",
-            "comment": "AGC-009: OAuth consent phishing (conceptual). Victim clicks Allow on fake consent screen granting mail.read, files.read, calendars.read to malicious app. Lab limitation: no real IdP, cannot produce consent-grant audit log. Key insight: OAuth token survives password reset. Verdict: True Positive (conceptual), Confidence: Medium.",
+            "color": "#8ec843ff",
+            "comment": "AGC-009: Steal Application Access Token (Illicit OAuth 2.0 Consent Grant). Victim michael.chen clicked Accept & Authorize on spoofed consent page, delegating Mail.Read, Files.Read.All, Calendars.Read, and offline_access to ai-scheduler-assistant (captured at 2026-12-01T04:26:02Z). Key IR insight: OAuth refresh tokens survive password reset and require explicit IdP grant revocation. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 50
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1566.002",
+            "tactic": "initial-access",
+            "color": "#8ec843ff",
+            "comment": "AGC-009: Spearphishing Link. Third-party AI assistant onboarding lure (agc009-email.eml) sent from lookalike domain integrations@ashfordgrove-apps.net (X-Originating-IP: 10.10.40.10) directing victim to external OAuth authorization URL. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1204.001",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-009: User Execution: Malicious Link. Victim opened the OAuth authorization link in Microsoft Edge and clicked Accept & Authorize on the deceptive consent prompt. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-009: Application Layer Protocol: Web Protocols. Outbound HTTP POST from 10.10.10.103 to 10.10.40.10:80 verified in OPNsense firewall Live View on interface em1 under Rule P14-RuleA (rulenr 121) at 2026-12-01T04:26:04. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1550.001",
+            "tactic": "defense-evasion",
+            "color": "#ffe766ff",
+            "comment": "AGC-009: Use Alternate Authentication Material: Application Access Token. Granted offline_access refresh token enables persistent, MFA-bypassing API access to corporate mail and files independent of AD password rotation. Verdict: True Positive, Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 85
         }
     ],
     "gradient": {
