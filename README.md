@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Ashford Grove Capital — SOC L1 Detection &amp; Investigation Portfolio. One breach, one hundred cases, every verdict evidenced. 100/100 scenarios documented, 85 ATT&amp;CK technique–tactic pairs, 12/12 tactics evidenced." width="100%">
+  <img src="assets/banner.svg" alt="Ashford Grove Capital — SOC L1 Detection &amp; Investigation Portfolio. One breach, one hundred cases, every verdict evidenced. 100/100 scenarios documented, 91 ATT&amp;CK technique–tactic pairs, 12/12 tactics evidenced." width="100%">
 </p>
 
 <h1 align="center">Ashford Grove Capital</h1>
@@ -13,7 +13,7 @@
   <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(10%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Screenshots" src="https://img.shields.io/badge/evidence-90%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-85%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-91%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
 </p>
@@ -460,7 +460,7 @@ Same data as a single flat table: [`scenarios/00-index.md`](scenarios/00-index.m
 <table>
 <tr>
 <td align="center" width="25%"><h3>100</h3><sub>scenarios executed<br>and documented</sub></td>
-<td align="center" width="25%"><h3>85</h3><sub>ATT&amp;CK technique–tactic pairs<br>(78 distinct techniques)</sub></td>
+<td align="center" width="25%"><h3>91</h3><sub>ATT&amp;CK technique–tactic pairs<br>(83 distinct techniques)</sub></td>
 <td align="center" width="25%"><h3>12 / 12</h3><sub>ATT&amp;CK tactics<br>evidenced</sub></td>
 <td align="center" width="25%"><h3>20</h3><sub>judgment-track cases<br>(FP · hunt · insider)</sub></td>
 </tr>
@@ -667,7 +667,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 | [`docs/03-scenario-template.md`](docs/03-scenario-template.md) | Field-by-field guide to the scenario format, chain notation, structural variants |
 | [`docs/04-detection-tuning-log.md`](docs/04-detection-tuning-log.md) | Detection rules tuned after false positives (empty until a false positive produces a real rule change) |
 | [`scenarios/00-index.md`](scenarios/00-index.md) | Flat 100-scenario index with verdict and confidence distributions |
-| [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (85 technique–tactic pairs, 12 tactics) |
+| [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (91 technique–tactic pairs, 83 distinct techniques, 12 tactics) |
 
 ---
 

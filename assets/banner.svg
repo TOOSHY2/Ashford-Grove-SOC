@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
   <title id="title">Ashford Grove Capital — SOC L1 Detection &amp; Investigation Portfolio</title>
-  <desc id="desc">One breach · one hundred cases · every verdict evidenced. 100 of 100 scenarios documented, 85 ATT&amp;CK technique–tactic pairs, 12 of 12 tactics evidenced.</desc>
+  <desc id="desc">One breach · one hundred cases · every verdict evidenced. 100 of 100 scenarios documented, 91 ATT&amp;CK technique–tactic pairs, 12 of 12 tactics evidenced.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1220"/>
@@ -77,7 +77,7 @@
       <rect x="745" y="194" width="100" height="4" rx="2" fill="#1E293B"/>
       <rect x="745" y="194" width="100" height="4" rx="2" fill="#0F766E"/>
 
-      <text x="941" y="139" font-size="38" font-weight="700" letter-spacing="-1" fill="#2DD4BF">85</text>
+      <text x="941" y="139" font-size="38" font-weight="700" letter-spacing="-1" fill="#2DD4BF">91</text>
       <text x="941" y="164" font-size="10.5" letter-spacing="1.4" fill="#94A3B8">ATT&amp;CK TECHNIQUE–</text>
       <text x="941" y="179" font-size="10.5" letter-spacing="1.4" fill="#94A3B8">TACTIC PAIRS</text>
       <text x="941" y="200" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', Menlo, monospace" font-size="9.5" fill="#475569">78 distinct techniques</text>
