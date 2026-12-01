@@ -475,7 +475,7 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | **Judgment** | 3 (FP · Hunting · Insider) | 20 | 8 False Positive / Benign · 3 hunts confirmed, 3 refuted for lack of data · 5 confirmed insider violations · 1 access control working |
 | **Confidence** | | 100 | **25 Critical · 58 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
 
-**Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) (identical copy at [`MITRE-Mapping/layers/master-coverage.json`](MITRE-Mapping/layers/master-coverage.json)) — import into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
+**Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) — single source of truth at the repository root; import directly into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 **Per-scenario layers:** [`MITRE-Mapping/layers/`](MITRE-Mapping/layers/) — 99 layers, one per scenario except AGC-076 (recovery closure, no technique); six of them carry no technique because the scenario is a pipeline test or a policy-based insider case.
 
 <details open>
@@ -647,7 +647,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 │   ├── 04-detection-tuning-log.md     Rule changes made in response to false positives
 │   └── templates/                     Copy-paste scenario skeletons (standard and full-chain)
 ├── MITRE-Mapping/
-│   └── layers/                        99 per-scenario Navigator layers + master-coverage.json
+│   └── layers/                        99 per-scenario Navigator layers (AGC-001 – AGC-100)
 └── scenarios/
     ├── 00-index.md                    All 100 scenarios: ID, category, verdict, confidence
     └── 01-phishing/ … 16-insider-threat/
