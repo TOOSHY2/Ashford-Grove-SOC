@@ -57,29 +57,47 @@ This repository is those hundred cases. It is not a build guide and not a tool t
 
 ## What sets this apart
 
-Most public SOC labs demonstrate that a SIEM was installed and an alert fired. Three deliberate choices separate this one.
+Most public SOC labs stop at *"the SIEM was installed and an alert fired."* Three deliberate engineering and analytical standards separate this portfolio.
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td width="33.3%" valign="top">
 
-### The attacker starts outside
+<img alt="Pillar 01" src="https://img.shields.io/badge/01-PERIMETER%20REALISM-0F766E?style=flat-square&labelColor=0B1220">
 
-Most lab projects start with an attacker box already sitting inside the LAN. Here the attacker occupies its own isolated segment, reachable only through a single narrow, logged firewall rule — so *"how did they get in"* has a real answer, and every scenario inherits it.
+### External Adversary Origin
+
+Most home labs drop the attacker directly inside the LAN. Here, `EXT-ATTACKER-SIM` sits in an isolated untrusted zone behind OPNsense — reachable only through a single, logged firewall policy.
+
+---
+
+<sub><b>Why it matters:</b> Every breach answers <i>"how did they get in?"</i> with real perimeter flow telemetry.</sub>
 
 </td>
-<td width="33%" valign="top">
+<td width="33.3%" valign="top">
 
-### Twenty scenarios test judgment
+<img alt="Pillar 02" src="https://img.shields.io/badge/02-ANALYST%20JUDGMENT-0F766E?style=flat-square&labelColor=0B1220">
 
-Eighty scenarios follow the attacker's lifecycle. The other twenty test what separates an analyst from an alert-reader: **ruling an alert a false positive** with evidence, **hunting with no alert to start from**, and recognising that the threat is sometimes a **legitimate, authenticated employee**. These demand the opposite posture — baseline deviation, not indicators of compromise.
+### 20 Judgment-Track Cases
+
+While 80 cases trace the adversary lifecycle, 20 test real analyst decision-making: **disproving false positives** with evidence, **hunting without alerts**, and identifying **authorized insider threats**.
+
+---
+
+<sub><b>Why it matters:</b> Measures baseline-deviation reasoning — not just copying IOCs from an alert queue.</sub>
 
 </td>
-<td width="33%" valign="top">
+<td width="33.3%" valign="top">
 
-### Every verdict carries confidence
+<img alt="Pillar 03" src="https://img.shields.io/badge/03-VERDICT%20RIGOR-0F766E?style=flat-square&labelColor=0B1220">
 
-True Positive / False Positive / Benign / Escalated is only half a call. Every triage verdict is rated **Critical**, **High**, or **Medium** (hunts report a hypothesis outcome instead), because evidence that is conclusive and evidence that is merely a lead are different things — and a SOC that treats them the same drowns.
+### Confidence-Rated Verdicts
+
+Calling a case True or False Positive is only half the triage. Every verdict carries a calibrated **Critical**, **High**, or **Medium** confidence rating separating conclusive proof from investigative leads.
+
+---
+
+<sub><b>Why it matters:</b> Prevents alert fatigue and mirrors Tier-1 to Tier-2 enterprise escalation standards.</sub>
 
 </td>
 </tr>
