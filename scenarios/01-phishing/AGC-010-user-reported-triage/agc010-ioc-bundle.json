@@ -1,0 +1,34 @@
+{
+  "file": "agc010-reported-email.eml",
+  "sha256": "98e61b6e0c374960ea654110b0a136040d13d866d0e116527f7673096186d4f3",
+  "size_bytes": 1677,
+  "headers": {
+    "from": "Ashford Grove Compliance Office <compliance@ashf0rdgrove.com>",
+    "return_path": "<bounce-q4-audit@ashf0rdgrove.com>",
+    "reply_to": "compliance-desk@ashf0rdgrove.com",
+    "to": "Michael Chen <michael.chen@ashfordgrove.local>",
+    "subject": "Quarterly Compliance Review - Action Required",
+    "message_id": "<q4-comp-20261201-7719@ashf0rdgrove.com>",
+    "x_originating_ip": "[10.10.40.10]",
+    "user_report_note": "Forwarded to SOC by michael.chen - \"Suspicious domain spelling (0 instead of o). I did NOT click any link.\""
+  },
+  "iocs_defanged": {
+    "sender_domain": "ashf0rdgrove[.]com",
+    "ips": [
+      "10[.]10[.]40[.]10"
+    ],
+    "urls": [
+      "hxxp://10[.]10[.]40[.]10/portal-login?ref=q4-compliance-audit&user=michael[.]chen"
+    ]
+  },
+  "findings": [
+    "SPF FAILED \u2014 Sending IP is unauthorized for sender domain.",
+    "DKIM MISSING/FAILED \u2014 Message lacks cryptographic signature.",
+    "DMARC FAILED \u2014 Alignment check failed for From domain.",
+    "HOMOGLYPH LOOKALIKE DETECTED \u2014 'ashf0rdgrove.com' mimics 'ashfordgrove.com'.",
+    "RAW IP PHISHING URL \u2014 Embedded link points to raw IP 10[.]10[.]40[.]10.",
+    "CAMPAIGN CORRELATION \u2014 Matches active Ashford Grove threat actor infrastructure (10[.]10[.]40[.]10) seen in AGC-001 through AGC-009."
+  ],
+  "risk_score": 100,
+  "verdict": "CONFIRMED PHISHING (HIGH RISK)"
+}

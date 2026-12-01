@@ -1,12 +1,12 @@
 {
-    "name": "AGC-010 — User-Reported Phishing Triage",
+    "name": "AGC-010 — User-Reported Phishing Triage & Active Containment",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-010: User-reported phishing triage workflow. No new MITRE technique; references T1566.002/T1566.001 from the reported email (AGC-002 campaign). Verdict: Triage Complete, Confidence: High.",
+    "description": "Manual Execution & Blue Team Triage Verification by Ali (TOOSHY2). | AGC-010: User-reported phishing triage and active containment workflow (Category 01-Phishing Capstone 10/10). Employee michael.chen reported homoglyph phishing email (agc010-reported-email.eml from compliance@ashf0rdgrove.com) without clicking. Offline Python EML triage (agc010_eml_triage.py) confirmed SPF/DKIM/DMARC failures, homoglyph domain, SHA-256 98e61b6e0c374960ea654110b0a136040d13d866d0e116527f7673096186d4f3, campaign correlation to 10.10.40.10 (AGC-001..009), and Risk Score 100/100. PowerShell Sysmon verifier (Verify-ZeroClick.ps1 -Quarantine) confirmed 0 hits across EID 3/22/1 and quarantined the email safely, corroborated by 0 new OPNsense pass flows during the triage window. Verdict: Triage Complete, Confidence: High.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,24 +28,24 @@
         {
             "techniqueID": "T1566.002",
             "tactic": "initial-access",
-            "color": "#ff6666ff",
-            "comment": "AGC-010: Referenced technique (not newly detected). Triage workflow for user-reported phishing email from AGC-002 campaign. User reported but did NOT click. Negative evidence: no outbound connection (EID 3), no DNS query (EID 22), no Wazuh alerts. Triage Complete, Confidence: High.",
+            "color": "#ffe766ff",
+            "comment": "AGC-010: Referenced technique (prevented via human detection). User-reported lookalike email (compliance@ashf0rdgrove.com) embedded phishing link to 10.10.40.10/portal-login and failed SPF/DKIM/DMARC. Negative telemetry verified 0 clicks across Sysmon EID 3/22/1 and OPNsense Live View; artifact quarantined with matching SHA-256. Verdict: Triage Complete, Confidence: High.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 50
+            "score": 80
         },
         {
             "techniqueID": "T1566.001",
             "tactic": "initial-access",
-            "color": "#ff6666ff",
-            "comment": "AGC-010: Referenced technique (not newly detected). The reported email campaign may include attachment variants (T1566.001). Triage workflow confirms no interaction with either link or attachment payloads.",
+            "color": "#ffe766ff",
+            "comment": "AGC-010: Referenced campaign variant (prevented). Threat actor infrastructure 10.10.40.10 correlated across AGC-001 through AGC-009 (including attachment variants); negative endpoint verification confirmed zero interaction with links or attachments. Verdict: Triage Complete, Confidence: High.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 50
+            "score": 80
         }
     ],
     "gradient": {

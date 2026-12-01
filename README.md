@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(9%2F100)-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(10%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-83%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-90%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-85%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
@@ -486,9 +486,9 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | Phase | What it is | Progress |
 |---|---|:--|
 | **Phase one — directed reference pass** | All 100 scenarios executed and documented with Claude Code as a supporting engine under Ali's direction, each report reviewed before publication and carrying its disclosure line | `██████████` 100 / 100 |
-| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-009` complete · **83 PNGs** across 9/10 Phishing scenarios) | `█░░░░░░░░░` 9 / 100 |
+| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-010` complete · **Category 01-Phishing 10/10 — 100% Done** · **90 PNGs**) | `█░░░░░░░░░` 10 / 100 |
 
-Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-009`). See [Methodology & disclosure](#methodology--disclosure).
+Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-010`). See [Methodology & disclosure](#methodology--disclosure).
 
 </details>
 
@@ -653,7 +653,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
     └── 01-phishing/ … 16-insider-threat/
         └── AGC-XXX-<name>/
             ├── README.md              The complete scenario report
-            └── screenshots/           Phase-two live forensic evidence images (83 PNGs across AGC-001–AGC-009)
+            └── screenshots/           Phase-two live forensic evidence images (90 PNGs across AGC-001–AGC-010)
 ```
 
 ---

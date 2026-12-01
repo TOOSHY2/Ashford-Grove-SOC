@@ -1,0 +1,37 @@
+Return-Path: <bounce-q4-audit@ashf0rdgrove.com>
+Delivered-To: michael.chen@ashfordgrove.local
+Received: from mail-relay.ashf0rdgrove.com ([10.10.40.10])
+        by mail.ashfordgrove.local with ESMTP id AGC010-88421
+        for <michael.chen@ashfordgrove.local>; Tue, 01 Dec 2026 08:10:00 +0300
+Authentication-Results: mail.ashfordgrove.local;
+        spf=fail (mail.ashfordgrove.local: domain of compliance@ashf0rdgrove.com does not designate 10.10.40.10 as permitted sender) smtp.mailfrom=bounce-q4-audit@ashf0rdgrove.com;
+        dkim=none (message not signed);
+        dmarc=fail (p=NONE dis=NONE) header.from=ashf0rdgrove.com
+From: "Ashford Grove Compliance Office" <compliance@ashf0rdgrove.com>
+Reply-To: compliance-desk@ashf0rdgrove.com
+To: Michael Chen <michael.chen@ashfordgrove.local>
+Subject: Quarterly Compliance Review - Action Required
+Date: Tue, 01 Dec 2026 08:10:00 +0300
+Message-ID: <q4-comp-20261201-7719@ashf0rdgrove.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+X-Originating-IP: [10.10.40.10]
+X-User-Report-Note: Forwarded to SOC by michael.chen - "Suspicious domain spelling (0 instead of o). I did NOT click any link."
+
+Dear Michael,
+
+As part of the Q4 Financial Controls & Regulatory Compliance Review, all Finance
+and Operations personnel must confirm their employee attestation profile before
+close of business today.
+
+Failure to complete verification may temporarily restrict access to quarterly
+reporting shares.
+
+Complete Compliance Attestation:
+http://10.10.40.10/portal-login?ref=q4-compliance-audit&user=michael.chen
+
+Thank you for your prompt cooperation.
+
+Regards,
+Ashford Grove Compliance Office
+compliance@ashf0rdgrove.com

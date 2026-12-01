@@ -1,0 +1,27 @@
+From: Ashford Grove SOC Tier-1 <soc-triage@ashfordgrove.local>
+To: Michael Chen <michael.chen@ashfordgrove.local>
+Subject: Re: [SOC-TICKET INC-AGC-010] Thank You — Confirmed Phishing Email Contained
+Date: Tue, 01 Dec 2026 08:25:00 +0300
+
+Hi Michael,
+
+Thank you for reporting the suspicious email ("Quarterly Compliance Review -
+Action Required") to the Security Operations Center and for NOT clicking the
+embedded link.
+
+Our Tier-1 forensic triage confirmed:
+1. Verdict: Confirmed Phishing (Lookalike domain "ashf0rdgrove.com" using a
+   zero in place of the letter 'o', failing SPF/DKIM/DMARC checks).
+2. Endpoint Impact: Verified ZERO clicks and ZERO outbound network or DNS
+   connections from COMPROMISED-01. Your workstation and account remain safe.
+3. Containment: The email has been quarantined, the lookalike domain and
+   external IP (10.10.40.10) have been submitted to perimeter blocklists, and
+   a tenant-wide mailbox sweep has been initiated to protect other staff.
+
+Your vigilance directly prevented a credential compromise. Please continue
+reporting any suspicious messages immediately.
+
+Best regards,
+Ali (TOOSHY2)
+SOC Analyst — Ashford Grove Security Operations Center
+soc-triage@ashfordgrove.local
