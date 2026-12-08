@@ -645,6 +645,8 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 │   ├── 02-attack-narrative.md         The breach story end-to-end, and why scenarios are numbered as they are
 │   ├── 03-scenario-template.md        Field-by-field guide to the scenario format and its variants
 │   ├── 04-detection-tuning-log.md     Rule changes made in response to false positives
+│   ├── 05-wazuh-soc-dashboard-and-rules.md  Tier-3 Wazuh SOC Operations Dashboard & custom rules (AI-assisted engineering)
+│   ├── wazuh-detection-engineering/   Exported Wazuh local_rules.xml & OpenSearch Dashboard NDJSON
 │   └── templates/                     Copy-paste scenario skeletons (standard and full-chain)
 ├── MITRE-Mapping/
 │   └── layers/                        99 per-scenario Navigator layers (AGC-001 – AGC-100)
@@ -666,6 +668,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 | [`docs/02-attack-narrative.md`](docs/02-attack-narrative.md) | The breach story and the reasoning behind scenario numbering and execution order |
 | [`docs/03-scenario-template.md`](docs/03-scenario-template.md) | Field-by-field guide to the scenario format, chain notation, structural variants |
 | [`docs/04-detection-tuning-log.md`](docs/04-detection-tuning-log.md) | Detection rules tuned after false positives (empty until a false positive produces a real rule change) |
+| [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md) | Custom Wazuh SOC Operations Dashboard & Tier-3 detection rules (`100110`–`100120`) engineered to support Tier-1 triage (`AGC-011`–`AGC-100`) |
 | [`scenarios/00-index.md`](scenarios/00-index.md) | Flat 100-scenario index with verdict and confidence distributions |
 | [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (91 technique–tactic pairs, 83 distinct techniques, 12 tactics) |
 
