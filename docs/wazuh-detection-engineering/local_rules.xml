@@ -79,6 +79,19 @@
     <group>agc_execution,agc_011,</group>
   </rule>
 
+  <!-- AGC-011 (Evasion Hardening): Masqueraded MSHTA Binary Caught via OriginalFileName (T1036.003) -->
+  <rule id="100121" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.originalFileName" type="pcre2">(?i)^mshta\.exe$</field>
+    <field name="win.eventdata.image" negate="yes" type="pcre2">(?i)\\mshta\.exe$</field>
+    <description>Ashford Grove SOC (AGC-011): Masqueraded MSHTA binary detected via OriginalFileName [Image: $(win.eventdata.image)]</description>
+    <mitre>
+      <id>T1036.003</id>
+      <id>T1218.005</id>
+    </mitre>
+    <group>agc_execution,agc_defense_evasion,agc_011,</group>
+  </rule>
+
   <!-- AGC-012: Office / Productivity Application Spawns Script Interpreter -->
   <rule id="100112" level="12">
     <if_group>sysmon_event1</if_group>
