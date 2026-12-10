@@ -1,12 +1,12 @@
 {
-    "name": "AGC-012 — Office Spawns PowerShell",
+    "name": "AGC-012 — Office Application Spawns PowerShell (Stage-2 Pull & Masquerading)",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-012: Office application (WINWORD.EXE) spawns powershell.exe. Verdict: True Positive, Confidence: Critical.",
+    "description": "Manual Purple-Team Execution & SIEM Investigation by Ali Hayder Fawzi (TOOSHY2) with Tier-3 Wazuh Dashboard/Rule assistance. | AGC-012: Simulated Office binary C:\\Temp\\WINWORD.EXE (PID 6528, OrigName: Cmd.Exe) spawned hidden powershell.exe (PID 9632, -NoProfile -WindowStyle Hidden) pulling Stage-2 from Kali 10.10.40.10/agc012-stage2.txt (UA: WindowsPowerShell/5.1.26100.9818). Caught with 100% precision (0 FP on benign PowerShell control) by Wazuh Rules 100112 (Lvl 12) and 100122 (Lvl 13, T1036.005). Correlated Sysmon EID 3 egress, proved live Defender ASR Office child-process gap (D4F940AB-... = False), and quarantined artifacts with SHA-256 chain of custody. Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -29,7 +29,7 @@
             "techniqueID": "T1059.001",
             "tactic": "execution",
             "color": "#8ec843ff",
-            "comment": "AGC-012: powershell.exe (PID 3184) spawned by WINWORD.EXE (PID 1116). Full command line captured. Marker file confirmed. Zero legitimate justification for this parent-child chain. Verdict: True Positive, Confidence: Critical.",
+            "comment": "AGC-012: PowerShell. WINWORD.EXE (PID 6528) spawned hidden powershell.exe (PID 9632, -NoProfile -WindowStyle Hidden) pulling Stage-2 via Invoke-WebRequest. Caught by Wazuh Rule 100112 (Lvl 12, Doc xpmjYKIBVudfHul7rh7h) with 0 FP on benign control. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
@@ -40,12 +40,45 @@
             "techniqueID": "T1204.002",
             "tactic": "execution",
             "color": "#8ec843ff",
-            "comment": "AGC-012: User execution via malicious Office document. Macro triggers PowerShell spawn. Complements AGC-007 (delivery side). Simulated via renamed-binary technique. Verdict: True Positive, Confidence: Critical.",
+            "comment": "AGC-012: User Execution: Malicious File. Office macro-execution chain spawned PowerShell child writing Stage-2 payload to C:\\Windows\\Temp\\agc012.txt. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
             "score": 100
+        },
+        {
+            "techniqueID": "T1036.005",
+            "tactic": "defense-evasion",
+            "color": "#8ec843ff",
+            "comment": "AGC-012: Masquerading: Match Legitimate Name or Location. C:\\Temp\\WINWORD.EXE carried PE OriginalFileName Cmd.Exe — caught immediately by Wazuh Rule 100122 (Lvl 13). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-012: Ingress Tool Transfer. Hidden powershell.exe (PID 9632) fetched /agc012-stage2.txt from EXT-ATTACKER-SIM (10.10.40.10:80), correlated across Sysmon EID 3 (15:51:28.428) and Kali http.log (15:51:29Z). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
+            "color": "#ffe766ff",
+            "comment": "AGC-012: Application Layer Protocol: Web Protocols. Outbound HTTP GET to 10.10.40.10:80 logged with WindowsPowerShell/5.1.26100.9818 User-Agent. Verdict: True Positive, Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 85
         }
     ],
     "gradient": {

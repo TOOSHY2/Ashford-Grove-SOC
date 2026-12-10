@@ -1,0 +1,59 @@
+title: Office Application Spawns PowerShell or Script Interpreter (With Masquerading Coverage)
+id: 9b4d7c12-6e1a-4f88-b310-012f8a502c12
+status: stable
+description: >
+  Detects Microsoft Office or LibreOffice applications (WINWORD, EXCEL, POWERPNT,
+  OUTLOOK, soffice.bin) spawning script interpreters (powershell.exe, pwsh.exe,
+  cmd.exe, wscript.exe, cscript.exe, mshta.exe), as well as binaries masquerading
+  as Office executables via OriginalFileName mismatch (T1036.005).
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1204/002/
+  - https://attack.mitre.org/techniques/T1036/005/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering assistance — Ashford Grove SOC
+date: 2026-12-10
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1059.001
+  - attack.t1204.002
+  - attack.t1036.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_office_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+      - '\soffice.exe'
+      - '\soffice.bin'
+  selection_script_child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  selection_office_masquerade:
+    Image|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+  filter_legit_office_orig:
+    OriginalFileName:
+      - 'WinWord.exe'
+      - 'WINWORD.EXE'
+      - 'Excel.exe'
+      - 'EXCEL.EXE'
+      - 'PowerPnt.exe'
+      - 'POWERPNT.EXE'
+  condition: >
+    (selection_office_parent and selection_script_child)
+    or (selection_office_masquerade and not filter_legit_office_orig)
+falsepositives:
+  - Rare legacy finance Excel add-ins invoking signed local helper scripts (allowlist by signed hash & parent path)
+level: critical
