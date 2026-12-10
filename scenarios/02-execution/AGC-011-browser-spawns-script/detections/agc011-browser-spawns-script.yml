@@ -1,0 +1,60 @@
+title: Browser or MSHTA Spawns Script Interpreter (Including Masqueraded MSHTA)
+id: 7a9c4e21-8f3b-4d12-9a6e-011a5f409c11
+status: stable
+description: >
+  Detects browser-class processes (mshta.exe, msedge.exe, chrome.exe, firefox.exe,
+  iexplore.exe, brave.exe) spawning script interpreters (cmd.exe, powershell.exe,
+  pwsh.exe, wscript.exe, cscript.exe), as well as renamed/masqueraded mshta.exe
+  binaries identified via PE OriginalFileName metadata (T1036.003).
+references:
+  - https://attack.mitre.org/techniques/T1218/005/
+  - https://attack.mitre.org/techniques/T1059/003/
+  - https://attack.mitre.org/techniques/T1036/003/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering assistance — Ashford Grove SOC
+date: 2026-12-09
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1218.005
+  - attack.t1059.003
+  - attack.t1059.005
+  - attack.t1036.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_browser_parent:
+    ParentImage|endswith:
+      - '\mshta.exe'
+      - '\msedge.exe'
+      - '\chrome.exe'
+      - '\firefox.exe'
+      - '\iexplore.exe'
+      - '\brave.exe'
+  selection_script_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_mshta_inline:
+    Image|endswith: '\mshta.exe'
+    CommandLine|contains:
+      - '.hta'
+      - 'vbscript:'
+      - 'javascript:'
+      - 'http://'
+      - 'https://'
+  selection_mshta_masquerade:
+    OriginalFileName: 'MSHTA.EXE'
+  filter_legit_mshta_name:
+    Image|endswith: '\mshta.exe'
+  condition: >
+    (selection_browser_parent and selection_script_child)
+    or selection_mshta_inline
+    or (selection_mshta_masquerade and not filter_legit_mshta_name)
+falsepositives:
+  - Rare legacy internal ERP/Intranet HTA launchers (allowlist by signed hash & parent path)
+  - Enterprise browser automation test harnesses (e.g., Selenium/WebDriver on QA hosts)
+level: high

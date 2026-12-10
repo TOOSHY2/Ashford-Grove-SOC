@@ -1,12 +1,12 @@
 {
-    "name": "AGC-011 — Browser Spawns Script Interpreter",
+    "name": "AGC-011 — Browser Spawns a Script Interpreter (mshta.exe -> cmd.exe)",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-011: Browser-class process (mshta.exe) spawns cmd.exe. Verdict: True Positive, Confidence: High.",
+    "description": "Manual Purple-Team Execution & SIEM Investigation by Ali Hayder Fawzi (TOOSHY2) with Tier-3 Wazuh Dashboard/Rule assistance. | AGC-011: Validated three mshta.exe execution paths (Remote Kali HTA 10.10.40.10/agc011.hta, Disk C:\\Temp\\agc011.hta, and Fileless vbscript:) plus benign cmd.exe precision control (0 FP). Triggered 6 actionable alerts on custom Wazuh rules 100110 (Lvl 12), 100111 (Lvl 11), and 100118 (Lvl 9) with proactive OriginalFileName masquerading defense in Rule 100121 (Lvl 13). Audited live Windows Defender ASR gap (D3E037E1-... = False) and quarantined artifacts with SHA-256 chain of custody. Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,24 +28,57 @@
         {
             "techniqueID": "T1218.005",
             "tactic": "defense-evasion",
-            "color": "#ffe766ff",
-            "comment": "AGC-011: mshta.exe (browser-class LOLBin) executed HTA with embedded VBScript and vbscript: protocol handler variant. Both bypass application controls. Sysmon EID 1 PID 5188 and PID 2932. Verdict: True Positive, Confidence: High.",
+            "color": "#8ec843ff",
+            "comment": "AGC-011: System Binary Proxy Execution: Mshta. Three mshta.exe invocations (PIDs 11120, 11000, 7556) across remote Kali HTA, local disk HTA, and fileless vbscript: caught by Wazuh Rules 100111 (Lvl 11) and 100110 (Lvl 12). Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 75
+            "score": 100
         },
         {
             "techniqueID": "T1059.003",
             "tactic": "execution",
-            "color": "#ffe766ff",
-            "comment": "AGC-011: cmd.exe (PID 1460) spawned as child of mshta.exe. Wrote marker to C:\\Windows\\Temp\\agc011.txt. Classic browser-spawns-script detection pattern. Verdict: True Positive, Confidence: High.",
+            "color": "#8ec843ff",
+            "comment": "AGC-011: Windows Command Shell. mshta.exe spawned cmd.exe child processes (PIDs 9764 and 5928) writing to C:\\Windows\\Temp\\agc011.txt. Caught by Wazuh Rule 100110 (Lvl 12, Doc qJe7XqlBaKNLxhSZ1_GG) with 0 FP on benign cmd.exe control. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 75
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.005",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-011: Visual Basic. Embedded VBScript inside HTA and inline fileless vbscript:Execute(...) protocol handler caught by Wazuh Rule 100111 (Lvl 11). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#ffe766ff",
+            "comment": "AGC-011: Ingress Tool Transfer. Remote HTA payload pulled from EXT-ATTACKER-SIM (http://10.10.40.10/agc011.hta) by mshta.exe (PID 11120) and local HTA drop caught by Rule 100118 (Sysmon EID 11). Verdict: True Positive, Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 85
+        },
+        {
+            "techniqueID": "T1036.003",
+            "tactic": "defense-evasion",
+            "color": "#ffe766ff",
+            "comment": "AGC-011: Masquerading: Rename System Utilities (Proactive Detection Hardening). Wazuh Rule 100121 (Lvl 13) and Sigma rule inspect Sysmon OriginalFileName (MSHTA.EXE) to defeat renamed binary evasion. Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 80
         }
     ],
     "gradient": {
