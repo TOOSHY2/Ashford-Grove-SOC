@@ -1,0 +1,63 @@
+title: Encoded or Obfuscated PowerShell Command Execution (Including Abbreviated Flag Evasion)
+id: 6d9b4f12-8a3c-4e71-b2d5-013agc013001
+status: test
+description: |
+  Detects PowerShell execution using standard (-EncodedCommand, -enc, -ec, -e),
+  abbreviated/slash-prefixed evasion flags (-en, -enco, -encoded, /enc, /e),
+  or inline .NET Base64 decoding (FromBase64String) to conceal malicious commands
+  and Stage-2 download cradles.
+  Built for Ashford Grove SOC Scenario AGC-013 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-013-encoded-powershell
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1027/010/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-10
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1059.001
+  - attack.t1027
+  - attack.t1027.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_encoded_flags:
+    CommandLine|re: '(?i)(?:\s[-/](?:e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand))\s+[A-Za-z0-9+/=]{16,}'
+  selection_dotnet_decode:
+    CommandLine|contains:
+      - 'FromBase64String'
+      - 'DownloadString'
+  condition: selection_img and (selection_encoded_flags or selection_dotnet_decode)
+falsepositives:
+  - Legitimate enterprise deployment tools (SCCM/ConfigMgr, Azure DevOps agents)
+  - Scheduled administrative backup scripts using -EncodedCommand (see Ashford Grove SOC FP Twin AGC-081)
+  - Always decode the Base64 payload and validate ParentImage + user context before escalating.
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL (Sysmon EventCode=1 with Inline Base64 Extraction) ---
+# index=sysmon EventCode=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe")
+# | rex field=CommandLine "(?i)(?:\s[-/](?:e|ec|en|enc|enco|encod|encode|encoded[a-z]*))\s+(?<b64_blob>[A-Za-z0-9+/=]{16,})"
+# | where isnotnull(b64_blob) OR like(CommandLine, "%FromBase64String%")
+# | table _time host User ParentImage ProcessId CommandLine b64_blob
+#
+# --- Microsoft Sentinel KQL (MDE DeviceProcessEvents with Auto-Decode) ---
+# DeviceProcessEvents
+# | where FileName in~ ("powershell.exe", "pwsh.exe")
+# | where ProcessCommandLine matches regex @"(?i)(\s[-/](e|ec|en|enc|enco|encod|encode|encoded[a-z]*)\s+[A-Za-z0-9+/=]{16,}|FromBase64String)"
+# | extend B64 = extract(@"(?i)\s[-/][a-z]+\s+([A-Za-z0-9+/=]{16,})", 1, ProcessCommandLine)
+# | extend DecodedUtf16 = replace_string(base64_decode_tostring(B64), "\x00", "")
+# | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine, DecodedUtf16

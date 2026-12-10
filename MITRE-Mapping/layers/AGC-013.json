@@ -6,7 +6,7 @@
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-013: PowerShell -EncodedCommand with Base64 payload. Verdict: True Positive, Confidence: High.",
+    "description": "Phase 2 Live Hand-Executed by Ali Hayder Fawzi (TOOSHY2) with Tier-3 AI Detection Engineering Assistance | AGC-013: Multi-vector encoded PowerShell (-EncodedCommand Stage-2 pull, -enco abbreviated flag evasion hardened via Rule 100123, and fileless FromBase64String + IEX). Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,19 +28,52 @@
         {
             "techniqueID": "T1059.001",
             "tactic": "execution",
-            "color": "#ffe766ff",
-            "comment": "AGC-013: powershell.exe (PID 6116) with -EncodedCommand flag. Base64 decoded to: Write-Output marker command. FP twin: AGC-081 (legitimate backup script). Verdict: True Positive, Confidence: High.",
+            "color": "#8ec843ff",
+            "comment": "AGC-013 (Phase 2 Live): Three obfuscated powershell.exe vectors (PIDs 2852, 6536, 8472) under ASHFORDGROVE\\michael.chen on COMPROMISED-01. Caught by Wazuh Rules 100113 (Lvl 12) and 100123 (Lvl 13) with 0 FP on benign control. FP twin: AGC-081. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 75
+            "score": 100
         },
         {
             "techniqueID": "T1027",
             "tactic": "defense-evasion",
+            "color": "#8ec843ff",
+            "comment": "AGC-013 (Phase 2 Live): UTF-16LE Base64 payloads (396 & 212 chars) plus inline [Convert]::FromBase64String + IEX concealing Kali Stage-2 URL and Temp paths. Auto-decoded by Investigate-EncodedPS.ps1. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1027.010",
+            "tactic": "defense-evasion",
+            "color": "#8ec843ff",
+            "comment": "AGC-013 (Phase 2 Live): Abbreviated PowerShell flag evasion (-enco, PID 6536, Doc dpkAYaIBVudfHul7JCFO) bypassing naive -enc/-encodedcommand rules — caught live by Tier-3 Hardening Rule 100123 (Lvl 13). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-013 (Phase 2 Live): Encoded PowerShell (PID 2852) downloaded /agc013-stage2.txt from EXT-ATTACKER-SIM (10.10.40.10:80) — 5-tuple correlated across Sysmon EID 3 (srcport 65400), OPNsense P14-RuleA, and Kali http.log. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
             "color": "#ffe766ff",
-            "comment": "AGC-013: Command obfuscated via Base64 encoding (UTF-16LE, 244 chars). Trivially reversible but evades keyword-based command-line detection. Verdict: True Positive, Confidence: High.",
+            "comment": "AGC-013 (Phase 2 Live): Outbound HTTP GET logged at 17:32:24Z on EXT-ATTACKER-SIM bearing WindowsPowerShell/5.1.26100.9818 User-Agent. Verdict: True Positive, Confidence: High.",
             "enabled": true,
             "metadata": [],
             "links": [],

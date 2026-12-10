@@ -1,7 +1,7 @@
 # Wazuh SOC Operations Dashboard & Tier-3 Detection Engineering Pack
 
 > **Role Attribution & Transparency Disclosure:**  
-> This Wazuh SIEM dashboard (`ashford-grove-soc-dashboard.ndjson`) and custom detection rule pack (`local_rules.xml`, Rules `100110`–`100120`) were **engineered, deployed, and validated by the AI Engineering Assistant acting in a SOC Tier-3 / Detection Engineering role**, under the architectural direction and approval of **Ali (TOOSHY2)**.  
+> This Wazuh SIEM dashboard (`ashford-grove-soc-dashboard.ndjson`) and custom detection rule pack (`local_rules.xml`, Rules `100110`–`100123`) were **engineered, deployed, and validated by the AI Engineering Assistant acting in a SOC Tier-3 / Detection Engineering role**, under the architectural direction and approval of **Ali (TOOSHY2)**.  
 >  
 > **Why this separation exists:** In real enterprise Security Operations Centers, **Tier-3 Detection Engineers** build and maintain SIEM dashboards, correlation rules, and alert pipelines, while **Tier-1 / Tier-2 SOC Analysts** operate those dashboards to triage live alerts, investigate root causes, and issue verdicts. This infrastructure equips Ali to perform authentic, hands-on Tier-1/Tier-2 investigations from **`AGC-011`** through **`AGC-100`**.
 
@@ -31,7 +31,8 @@ All pre-existing Phase-2 phishing rules (`100001`, `100022`, `100004`, `100005`)
 | **`100121`** | **13** (Critical) | Masqueraded/renamed `mshta.exe` binary caught via PE `OriginalFileName: MSHTA.EXE` when `Image` does not end in `\mshta.exe` | `T1036.003`, `T1218.005` | **`AGC-011`** (Evasion Hardening) |
 | **`100112`** | **12** (Critical) | Office / LibreOffice process (`winword`, `excel`, `powerpnt`, `outlook`, `soffice`) spawns script interpreter via `sysmon_event1` | `T1059.001`, `T1204.002` | **`AGC-012`** |
 | **`100122`** | **13** (Critical) | Binary masquerading as Office executable (`WINWORD`/`EXCEL`/`POWERPNT`) caught via PE `OriginalFileName` mismatch | `T1036.005` | **`AGC-012`** (Masquerading Hardening) |
-| **`100113`** | **12** (Critical) | Encoded or obfuscated PowerShell (`-enc`, `-encodedcommand`, `-e`, `FromBase64String`, `DownloadString`) via `sysmon_event1` | `T1059.001`, `T1027` | **`AGC-013`**, `AGC-071` |
+| **`100113`** | **12** (Critical) | Encoded or obfuscated PowerShell (`-enc`, `-encodedcommand`, `-ec`, `-e`, `FromBase64String`, `DownloadString`) via `sysmon_event1` | `T1059.001`, `T1027` | **`AGC-013`**, `AGC-071` |
+| **`100123`** | **13** (Critical) | Abbreviated or slash-prefixed PowerShell `EncodedCommand` flag evasion (`-en`, `-enco`, `-encoded`, `/enc`, `/e`) via `sysmon_event1` | `T1059.001`, `T1027.010` | **`AGC-013`** (Evasion Hardening) |
 | **`100114`** | **10** (High) | Suspicious executable or script (`.exe`, `.bat`, `.cmd`, `.vbs`, `.hta`, `.ps1`) launched from `\Temp\` or `\Users\Public\` | `T1204.002`, `T1059` | **`AGC-014`** |
 | **`100115`** | **11** (High) | Signed binary proxy execution (`rundll32`, `regsvr32`, `certutil`) with suspicious flags (`scrobj.dll`, `-urlcache`, `javascript:`, `http://`) | `T1218.011`, `T1218.010`, `T1105` | **`AGC-015`** |
 | **`100116`** | **11** (High) | WMI provider (`wmiprvse.exe`) spawns script interpreter (`cmd`, `powershell`, `mshta`, `wscript`) | `T1047` | **`AGC-016`**, `AGC-046` |

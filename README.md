@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(12%2F100)-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(13%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-107%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-119%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-91%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
@@ -289,7 +289,7 @@ Field-by-field guide: [`docs/03-scenario-template.md`](docs/03-scenario-template
 |---|---|---|:--:|
 | `AGC-011` | [Browser Spawns a Script Interpreter](scenarios/02-execution/AGC-011-browser-spawns-script/README.md) | True Positive | Critical |
 | `AGC-012` | [Office Application Spawns PowerShell](scenarios/02-execution/AGC-012-office-spawns-powershell/README.md) | True Positive | Critical |
-| `AGC-013` | [Encoded PowerShell Command](scenarios/02-execution/AGC-013-encoded-powershell/README.md) | True Positive | High |
+| `AGC-013` | [Encoded PowerShell Command](scenarios/02-execution/AGC-013-encoded-powershell/README.md) | True Positive | Critical |
 | `AGC-014` | [Executable Launched From a Temp Directory](scenarios/02-execution/AGC-014-executable-from-temp/README.md) | True Positive | Medium |
 | `AGC-015` | [Signed Binary Proxy Execution (rundll32)](scenarios/02-execution/AGC-015-signed-binary-proxy/README.md) | True Positive | High |
 | `AGC-016` | [WMI-Based Local Process Creation](scenarios/02-execution/AGC-016-wmi-process-creation/README.md) | True Positive | High |
@@ -486,9 +486,9 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | Phase | What it is | Progress |
 |---|---|:--|
 | **Phase one — directed reference pass** | All 100 scenarios executed and documented with Claude Code as a supporting engine under Ali's direction, each report reviewed before publication and carrying its disclosure line | `██████████` 100 / 100 |
-| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-012` complete · **01-Phishing 10/10 · 02-Execution 2/8** · **107 PNGs**) | `█░░░░░░░░░` 12 / 100 |
+| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-013` complete · **01-Phishing 10/10 · 02-Execution 3/8** · **119 PNGs**) | `█░░░░░░░░░` 13 / 100 |
 
-Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-012`). See [Methodology & disclosure](#methodology--disclosure).
+Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-013`). See [Methodology & disclosure](#methodology--disclosure).
 
 </details>
 
@@ -655,7 +655,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
     └── 01-phishing/ … 16-insider-threat/
         └── AGC-XXX-<name>/
             ├── README.md              The complete scenario report
-            └── screenshots/           Phase-two live forensic evidence images (107 PNGs across AGC-001–AGC-012)
+            └── screenshots/           Phase-two live forensic evidence images (119 PNGs across AGC-001–AGC-013)
 ```
 
 ---

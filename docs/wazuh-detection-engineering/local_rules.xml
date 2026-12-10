@@ -130,6 +130,19 @@
     <group>agc_execution,agc_013,</group>
   </rule>
 
+  <!-- AGC-013 (Evasion Hardening): Abbreviated or Slash-Prefixed EncodedCommand Flag Bypass (T1027.010) -->
+  <rule id="100123" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(\s-(en|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman)\s+[A-Za-z0-9+/=]{16,}|\s/(e|ec|en|enc|enco|encod|encode|encoded|encodedcommand)\s+[A-Za-z0-9+/=]{16,})</field>
+    <description>Ashford Grove SOC (AGC-013): PowerShell abbreviated/slash EncodedCommand flag evasion detected — $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027.010</id>
+    </mitre>
+    <group>agc_execution,agc_defense_evasion,agc_013,</group>
+  </rule>
+
   <!-- AGC-014: Suspicious Executable or Script Launched from Temp / Public Directory -->
   <rule id="100114" level="10">
     <if_group>sysmon_event1</if_group>
