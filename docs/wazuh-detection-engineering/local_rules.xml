@@ -105,6 +105,18 @@
     <group>agc_execution,agc_012,</group>
   </rule>
 
+  <!-- AGC-012 (Masquerading Hardening): Binary Masquerading as Office App via OriginalFileName Mismatch (T1036.005) -->
+  <rule id="100122" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(winword|excel|powerpnt)\.exe$</field>
+    <field name="win.eventdata.originalFileName" negate="yes" type="pcre2">(?i)^(winword|excel|powerpnt)\.exe$</field>
+    <description>Ashford Grove SOC (AGC-012): Binary masquerading as Office executable [Image: $(win.eventdata.image) | OrigName: $(win.eventdata.originalFileName)]</description>
+    <mitre>
+      <id>T1036.005</id>
+    </mitre>
+    <group>agc_execution,agc_defense_evasion,agc_012,</group>
+  </rule>
+
   <!-- AGC-013: Encoded or Obfuscated PowerShell Execution -->
   <rule id="100113" level="12">
     <if_group>sysmon_event1</if_group>
