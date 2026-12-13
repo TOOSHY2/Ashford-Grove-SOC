@@ -1,0 +1,55 @@
+title: WMI / CIM Process Creation (WmiPrvSE Spawning Script Interpreter & Win32_Process.Create Caller)
+id: 3c84a7d9-2f10-4b88-8c16-016agc016001
+status: test
+description: |
+  Detects Windows Management Instrumentation (WMI) and CIM-based process creation
+  both at the decoupled execution side (WmiPrvSE.exe spawning cmd/powershell/mshta)
+  and at the caller attribution side (Invoke-WmiMethod / Invoke-CimMethod /
+  Win32_Process.Create / wmic process call create).
+  Built for Ashford Grove SOC Scenario AGC-016 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-016-wmi-process-creation
+  - https://attack.mitre.org/techniques/T1047/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-13
+tags:
+  - attack.execution
+  - attack.t1047
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_wmiprvse_child:
+    ParentImage|endswith: '\WmiPrvSE.exe'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\mshta.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_wmi_caller:
+    CommandLine|re: '(?i)(Win32_Process.*Create|Invoke-WmiMethod.*Win32_Process|Invoke-CimMethod.*Win32_Process|process\s+call\s+create)'
+  condition: selection_wmiprvse_child or selection_wmi_caller
+falsepositives:
+  - Enterprise management agents (SCCM, SCOM, Intune) invoking remote WMI administration scripts.
+  - Correlate with WMI-Activity/Operational EID 5857 (CIMWin32) and verify user context.
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL ---
+# index=sysmon EventCode=1
+# | where (match(lower(ParentImage), "\\\\wmiprvse\\.exe$") AND match(lower(Image), "\\\\(cmd|powershell|pwsh|mshta|wscript|cscript)\\.exe$"))
+#      OR match(CommandLine, "(?i)(Win32_Process.*Create|Invoke-(Wmi|Cim)Method.*Win32_Process|process\\s+call\\s+create)")
+# | table _time host User ParentImage ParentProcessId Image ProcessId CommandLine
+#
+# --- Microsoft Sentinel KQL ---
+# DeviceProcessEvents
+# | where (InitiatingProcessFileName =~ "wmiprvse.exe" and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","mshta.exe","wscript.exe","cscript.exe"))
+#      or ProcessCommandLine matches regex @"(?i)(Win32_Process.*Create|Invoke-(Wmi|Cim)Method.*Win32_Process|process\s+call\s+create)"
+# | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine

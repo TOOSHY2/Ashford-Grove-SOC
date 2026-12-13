@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(15%2F100)-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(16%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-141%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-151%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-91%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
@@ -292,7 +292,7 @@ Field-by-field guide: [`docs/03-scenario-template.md`](docs/03-scenario-template
 | `AGC-013` | [Encoded PowerShell Command](scenarios/02-execution/AGC-013-encoded-powershell/README.md) | True Positive | Critical |
 | `AGC-014` | [Executable Launched From a Temp Directory](scenarios/02-execution/AGC-014-executable-from-temp/README.md) | True Positive | Critical |
 | `AGC-015` | [Signed Binary Proxy Execution (rundll32)](scenarios/02-execution/AGC-015-signed-binary-proxy/README.md) | True Positive | Critical |
-| `AGC-016` | [WMI-Based Local Process Creation](scenarios/02-execution/AGC-016-wmi-process-creation/README.md) | True Positive | High |
+| `AGC-016` | [WMI-Based Local Process Creation](scenarios/02-execution/AGC-016-wmi-process-creation/README.md) | True Positive | Critical |
 | `AGC-017` | [Task-Triggered Suspicious Execution](scenarios/02-execution/AGC-017-task-triggered-execution/README.md) | True Positive | High |
 | `AGC-018` | [EICAR Safe Detection Test](scenarios/02-execution/AGC-018-eicar-detection-test/README.md) | Pipeline Pass | High |
 
@@ -473,7 +473,7 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | **Lifecycle** | 12 (Phishing → Impact & Recovery) | 76 | 70 True Positive · 3 True Positive, qualified (probable / conditional) · 1 Pipeline Pass · 1 Triage Complete · 1 Recovery Complete |
 | **Capstone** | 1 (Full Attack Chain) | 4 | 4 True Positive, multi-phase |
 | **Judgment** | 3 (FP · Hunting · Insider) | 20 | 8 False Positive / Benign · 3 hunts confirmed, 3 refuted for lack of data · 5 confirmed insider violations · 1 access control working |
-| **Confidence** | | 100 | **26 Critical · 57 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
+| **Confidence** | | 100 | **27 Critical · 56 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
 
 **Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) — single source of truth at the repository root; import directly into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 **Per-scenario layers:** [`MITRE-Mapping/layers/`](MITRE-Mapping/layers/) — 99 layers, one per scenario except AGC-076 (recovery closure, no technique); six of them carry no technique because the scenario is a pipeline test or a policy-based insider case.
@@ -486,9 +486,9 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | Phase | What it is | Progress |
 |---|---|:--|
 | **Phase one — directed reference pass** | All 100 scenarios executed and documented with Claude Code as a supporting engine under Ali's direction, each report reviewed before publication and carrying its disclosure line | `██████████` 100 / 100 |
-| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-015` complete · **01-Phishing 10/10 · 02-Execution 5/8** · **141 PNGs**) | `██░░░░░░░░` 15 / 100 |
+| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-016` complete · **01-Phishing 10/10 · 02-Execution 6/8** · **151 PNGs**) | `██░░░░░░░░` 16 / 100 |
 
-Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-015`). See [Methodology & disclosure](#methodology--disclosure).
+Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-016`). See [Methodology & disclosure](#methodology--disclosure).
 
 </details>
 
@@ -657,7 +657,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
     └── 01-phishing/ … 16-insider-threat/
         └── AGC-XXX-<name>/
             ├── README.md              The complete scenario report
-            └── screenshots/           Phase-two live forensic evidence images (141 PNGs across AGC-001–AGC-015)
+            └── screenshots/           Phase-two live forensic evidence images (151 PNGs across AGC-001–AGC-016)
 ```
 
 ---

@@ -6,7 +6,7 @@
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-016: WMI Win32_Process.Create spawns cmd.exe via WmiPrvSE.exe. Verdict: True Positive, Confidence: High.",
+    "description": "Phase-2 Live Purple Team execution & SOC triage by Ali Hayder Fawzi (TOOSHY2) with AI Tier-3 detection engineering assistance. | AGC-016: Classic Invoke-WmiMethod (PID 600) & modern Invoke-CimMethod (PID 8832) spawned decoupled cmd.exe (PID 9572) & hidden powershell.exe (PID 8932) under WmiPrvSE.exe (PID 9492, WMI-Activity EID 5857 CIMWin32), pulling Kali Stage-2 over srcport 58903 (OPNsense P14-RuleA). Caught by Wazuh Rule 100126 (Lvl 13) + built-in 92070 (Lvl 6). Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,8 +28,52 @@
         {
             "techniqueID": "T1047",
             "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-016 (Phase-2 Live): Invoke-WmiMethod (PID 600) & Invoke-CimMethod (PID 8832, Wazuh Rule 100126 Lvl 13) invoked Win32_Process.Create; WmiPrvSE.exe (PID 9492, WMI EID 5857 CIMWin32) spawned cmd.exe (PID 9572) & hidden powershell.exe (PID 8932). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.001",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-016 (Phase-2 Live): PowerShell callers (PID 600, 8832) fired Wazuh Rule 100126 (Lvl 13); decoupled hidden powershell.exe (PID 8932) fetched Kali Stage-2 via Invoke-WebRequest.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.003",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-016 (Phase-2 Live): WmiPrvSE.exe (PID 9492) spawned decoupled cmd.exe (PID 9572) writing AGC-016-wmi-cmd-verified to C:\\Windows\\Temp\\agc016.txt.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-016 (Phase-2 Live): WMI-spawned hidden PowerShell (PID 8932) downloaded http://10.10.40.10/agc016-stage2.txt (SHA-256: d1740f79...a8fee5).",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
             "color": "#ffe766ff",
-            "comment": "AGC-016: Win32_Process.Create invoked via Invoke-WmiMethod. WmiPrvSE.exe (PID 5472) spawned cmd.exe (PID 3456). Dual-source evidence: Sysmon EID 1 (ParentImage=WmiPrvSE.exe) + WMI-Activity EID 5857 (CIMWin32 provider load). Verdict: True Positive, Confidence: High.",
+            "comment": "AGC-016 (Phase-2 Live): Exact 5-tuple TCP 10.10.10.103:58903 -> 10.10.40.10:80 correlated across Sysmon EID 3, OPNsense P14-RuleA (id 21769), and Kali http.log.",
             "enabled": true,
             "metadata": [],
             "links": [],
