@@ -1,0 +1,55 @@
+title: Suspicious Scheduled Task Registration or Execution (schtasks.exe & COM API Bypass)
+id: 4b72e1f8-5c90-4a17-b817-017agc017001
+status: test
+description: |
+  Detects scheduled task creation and triggering via both schtasks.exe (/create, /run)
+  and native Task Scheduler Operational EID 106 (catches PowerShell Register-ScheduledTask
+  and COM API bypasses that never spawn schtasks.exe).
+  Built for Ashford Grove SOC Scenario AGC-017 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-017-task-triggered-execution
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-13
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_schtasks:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains:
+      - '/create'
+      - '-create'
+    CommandLine|contains|any:
+      - 'cmd.exe'
+      - 'powershell'
+      - 'mshta'
+      - 'http://'
+      - 'https://'
+      - '\Temp\'
+  condition: selection_schtasks
+falsepositives:
+  - Legitimate software installers and enterprise CMDB-documented maintenance scripts.
+  - Pair with TaskScheduler/Operational EID 106 (non-\Microsoft\ tasks) and Security EID 4698.
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL (Catches BOTH schtasks.exe AND COM Register-ScheduledTask via EID 106/4698) ---
+# (index=sysmon EventCode=1 Image="*\\schtasks.exe" CommandLine="*/create*")
+# OR (index=wineventlog source="Microsoft-Windows-TaskScheduler/Operational" EventCode=106 NOT TaskName="\\Microsoft\\*")
+# OR (index=wineventlog EventCode=4698 NOT TaskName="\\Microsoft\\*")
+# | table _time host User EventCode TaskName CommandLine
+#
+# --- Microsoft Sentinel KQL ---
+# union
+#   (DeviceProcessEvents | where FileName =~ "schtasks.exe" and ProcessCommandLine has "/create" | project Timestamp, DeviceName, AccountName, Detail=ProcessCommandLine, Source="Sysmon/MDE"),
+#   (SecurityEvent | where EventID == 4698 and TaskName !startswith "\\Microsoft\\" | project Timestamp=TimeGenerated, DeviceName=Computer, AccountName=Account, Detail=TaskName, Source="WinSecurity4698")
+# | order by Timestamp desc

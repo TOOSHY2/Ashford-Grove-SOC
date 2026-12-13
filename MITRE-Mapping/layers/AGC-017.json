@@ -6,7 +6,7 @@
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-017: Scheduled task created and triggered to execute cmd.exe. Verdict: True Positive, Confidence: High.",
+    "description": "Phase-2 Live Purple Team execution & SOC triage by Ali Hayder Fawzi (TOOSHY2) with AI Tier-3 detection engineering assistance. | AGC-017: Classic schtasks.exe /create (/ru SYSTEM, PID 8296, Wazuh Rule 100117 Lvl 10) & PowerShell COM API Register-ScheduledTask bypass (ZERO schtasks.exe, caught live by Wazuh Rule 100127 Lvl 12 via TaskScheduler/Operational EID 106). Full 106/110/200/201 lifecycle, Kali Stage-2 pull, EID 4698 No Auditing gap proof, and pre-deletion XML SHA-256 preservation. Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,12 +28,56 @@
         {
             "techniqueID": "T1053.005",
             "tactic": "execution",
-            "color": "#ffe766ff",
-            "comment": "AGC-017: schtasks /create + /run for task 'AGC017Test' with cmd.exe action. Sysmon EID 1 captured full creation CommandLine. Task Scheduler EID 110 confirmed launch. Task not in known-good inventory. Verdict: True Positive, Confidence: High.",
+            "color": "#8ec843ff",
+            "comment": "AGC-017 (Phase-2 Live): \\AGC017_ExecTask via schtasks.exe /create (/ru SYSTEM, PID 8296, Rule 100117 Lvl 10) & \\AGC017_COM_Bypass via PowerShell COM API (caught by Rule 100127 Lvl 12 EID 106). Full EID 106/110/200/201 lifecycle & pre-deletion XML SHA-256 preservation. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.001",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-017 (Phase-2 Live): svchost.exe (Schedule) spawned hidden powershell.exe (PID 5300) as NT AUTHORITY\\SYSTEM pulling Kali Stage-2.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.003",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-017 (Phase-2 Live): svchost.exe (Schedule) spawned cmd.exe (PID 2528) as NT AUTHORITY\\SYSTEM from \\AGC017_COM_Bypass.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-017 (Phase-2 Live): SYSTEM hidden PowerShell downloaded http://10.10.40.10/agc017-stage2.txt (SHA-256: 641c1822...894e0e23e).",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
+            "color": "#ffe766ff",
+            "comment": "AGC-017 (Phase-2 Live): Kali /opt/attacker/logs/http.log recorded GET /agc017-stage2.txt from 10.10.10.103 at 15:28:15Z (WindowsPowerShell/5.1).",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
             "score": 75
         }
     ],
