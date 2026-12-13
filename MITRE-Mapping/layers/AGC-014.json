@@ -1,12 +1,12 @@
 {
-    "name": "AGC-014 — Executable From Temp Directory",
+    "name": "AGC-014 — Executable Launched From a Temp Directory",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-014: Executable placed and launched from user Temp directory. Verdict: True Positive, Confidence: Medium.",
+    "description": "Phase 2 Live Hand-Executed by Ali Hayder Fawzi (TOOSHY2) with Tier-3 AI Detection Engineering Assistance | AGC-014: Unsigned PE dropper compiled into AppData\\Local\\Temp with C2 beacon (10.10.40.10:80, port 52743) contrasted against signed-but-renamed system utility in C:\\Users\\Public (T1036.003). Caught pre-execution by Rule 100124 (Lvl 12) and at execution by Rule 100114 (Lvl 10). Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,13 +28,46 @@
         {
             "techniqueID": "T1204.002",
             "tactic": "execution",
-            "color": "#ff6666ff",
-            "comment": "AGC-014: agc014_test.exe placed in AppData\\Local\\Temp and executed. Sysmon EID 11 RuleName: EXE flagged placement. Broad heuristic (Medium) — signature check is the key differentiator. Verdict: True Positive, Confidence: Medium.",
+            "color": "#8ec843ff",
+            "comment": "AGC-014 (Phase 2 Live): Unsigned PE agc014_dropper.exe (PID 5616, NotSigned, FileVersion 0.0.0.0) launched from AppData\\Local\\Temp\\ — caught by Wazuh Rule 100114 (Lvl 10, Doc nT7nbqIBQNVPGHOH_MsQ) with 0 FP on System32\\whoami.exe control. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
-            "score": 50
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-014 (Phase 2 Live): PE executable dropped into AppData\\Local\\Temp\\ via csc.exe (PID 6816, Sysmon EID 11 RuleName: EXE) caught 3.4s pre-execution by Tier-3 Hardening Rule 100124 (Lvl 12, Doc mj7nbqIBQNVPGHOH_MsQ). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1036.003",
+            "tactic": "defense-evasion",
+            "color": "#ffe766ff",
+            "comment": "AGC-014 (Phase 2 Live): Microsoft-signed whoami.exe copied and executed as C:\\Users\\Public\\agc014_signed_renamed.exe (PID 8832) — flagged via PE OriginalFileName mismatch by Investigate-TempExec.ps1 and Wazuh Rule 92207. Verdict: True Positive, Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 75
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-014 (Phase 2 Live): agc014_dropper.exe (PID 5616) sent HTTP GET /agc014-beacon (10.10.10.103:52743 -> 10.10.40.10:80) bearing custom User-Agent AGC014-TempDropper/1.0 — 5-tuple correlated across Sysmon EID 3, OPNsense P14-RuleA, and Kali http.log. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
         }
     ],
     "gradient": {

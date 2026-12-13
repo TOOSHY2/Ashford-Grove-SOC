@@ -155,11 +155,24 @@
     <group>agc_execution,agc_014,</group>
   </rule>
 
+  <!-- AGC-014 (Staging Hardening): PE Executable (.exe/.dll/.scr) Dropped in Temp/Public/ProgramData (Sysmon EID 11, Updater-Noise Tuned) -->
+  <rule id="100124" level="12">
+    <if_sid>61613, 92213, 92214</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)(\\Temp\\|\\Users\\Public\\|\\ProgramData\\).*\.(exe|dll|scr|com)$</field>
+    <field name="win.eventdata.image" negate="yes" type="pcre2">(?i)\\(OneDriveSetup|MicrosoftEdgeUpdate|OfficeClickToRun|TiWorker|msiexec|setup|Update)\.exe$</field>
+    <description>Ashford Grove SOC (AGC-014): PE executable dropped in user-writable staging path [$(win.eventdata.targetFilename)] by $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1105</id>
+      <id>T1204.002</id>
+    </mitre>
+    <group>agc_execution,agc_file_drop,agc_014,</group>
+  </rule>
+
   <!-- AGC-015: Signed Binary Proxy Execution (rundll32 / regsvr32 / certutil) -->
   <rule id="100115" level="11">
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)\\(rundll32|regsvr32|certutil)\.exe$</field>
-    <field name="win.eventdata.commandLine" type="pcre2">(?i)(javascript:|vbscript:|scrobj\.dll|-urlcache|http://|https://|\\Temp\\)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(javascript:|vbscript:|mshtml|RunHTMLApplication|scrobj\.dll|-urlcache|http://|https://|\\Temp\\)</field>
     <description>Ashford Grove SOC (AGC-015): Signed binary proxy execution detected — $(win.eventdata.commandLine)</description>
     <mitre>
       <id>T1218.011</id>
@@ -167,6 +180,20 @@
       <id>T1105</id>
     </mitre>
     <group>agc_execution,agc_015,</group>
+  </rule>
+
+  <!-- AGC-015 (LOLBin Hardening): Signed Binary Proxy (rundll32 / regsvr32) Spawns Script Interpreter -->
+  <rule id="100125" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\(rundll32|regsvr32)\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(cmd|powershell|pwsh|mshta|wscript|cscript)\.exe$</field>
+    <description>Ashford Grove SOC (AGC-015): Signed proxy binary [$(win.eventdata.parentImage)] spawned script interpreter [$(win.eventdata.image)]</description>
+    <mitre>
+      <id>T1218.011</id>
+      <id>T1218.010</id>
+      <id>T1059</id>
+    </mitre>
+    <group>agc_execution,agc_defense_evasion,agc_015,</group>
   </rule>
 
   <!-- AGC-016: WMI-Based Local or Remote Process Creation -->
@@ -181,6 +208,19 @@
     <group>agc_execution,agc_016,</group>
   </rule>
 
+  <!-- AGC-016 (Attribution Hardening): Caller Invoking WMI/CIM Win32_Process.Create -->
+  <rule id="100126" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh|cmd|wmic)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(Win32_Process.*Create|Invoke-WmiMethod.*Win32_Process|Invoke-CimMethod.*Win32_Process|process\s+call\s+create)</field>
+    <description>Ashford Grove SOC (AGC-016): WMI/CIM Win32_Process.Create invocation detected — $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1047</id>
+      <id>T1059.001</id>
+    </mitre>
+    <group>agc_execution,agc_016,</group>
+  </rule>
+
   <!-- AGC-017 / AGC-020: Scheduled Task Creation via schtasks.exe -->
   <rule id="100117" level="10">
     <if_group>sysmon_event1</if_group>
@@ -191,6 +231,24 @@
       <id>T1053.005</id>
     </mitre>
     <group>agc_execution,agc_persistence,agc_017,</group>
+  </rule>
+
+  <!-- AGC-017 (COM Bypass Hardening): Non-Microsoft Scheduled Task Registered (TaskScheduler EID 106) -->
+  <rule id="100127" level="12">
+    <if_sid>67014</if_sid>
+    <field name="win.eventdata.taskName" negate="yes" type="pcre2">(?i)^\\Microsoft\\</field>
+    <description>Ashford Grove SOC (AGC-017): Non-Microsoft Scheduled Task registered [$(win.eventdata.taskName)] by $(win.eventdata.userContext) (catches schtasks &amp; COM Register-ScheduledTask)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>agc_execution,agc_persistence,agc_017,</group>
+  </rule>
+
+  <!-- AGC-018 (Pipeline Validation): Windows Defender Malware/EICAR Detection (EID 1116) & Remediation (EID 1117) -->
+  <rule id="100128" level="12">
+    <if_sid>62123, 62124</if_sid>
+    <description>Ashford Grove SOC (AGC-018): Windows Defender Event $(win.system.eventID) — Threat [$(win.eventdata.threatName)] Action/Path [$(win.eventdata.path)]</description>
+    <group>agc_execution,agc_pipeline_validation,agc_018,windows_defender,</group>
   </rule>
 
   <!-- AGC-011 / AGC-014: Suspicious HTA / Script File Created in Temp Directory -->

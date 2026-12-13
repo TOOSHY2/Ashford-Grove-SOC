@@ -1,7 +1,7 @@
 # Wazuh SOC Operations Dashboard & Tier-3 Detection Engineering Pack
 
 > **Role Attribution & Transparency Disclosure:**  
-> This Wazuh SIEM dashboard (`ashford-grove-soc-dashboard.ndjson`) and custom detection rule pack (`local_rules.xml`, Rules `100110`–`100123`) were **engineered, deployed, and validated by the AI Engineering Assistant acting in a SOC Tier-3 / Detection Engineering role**, under the architectural direction and approval of **Ali (TOOSHY2)**.  
+> This Wazuh SIEM dashboard (`ashford-grove-soc-dashboard.ndjson`) and custom detection rule pack (`local_rules.xml`, Rules `100110`–`100128`) were **engineered, deployed, and validated by the AI Engineering Assistant acting in a SOC Tier-3 / Detection Engineering role**, under the architectural direction and approval of **Ali (TOOSHY2)**.  
 >  
 > **Why this separation exists:** In real enterprise Security Operations Centers, **Tier-3 Detection Engineers** build and maintain SIEM dashboards, correlation rules, and alert pipelines, while **Tier-1 / Tier-2 SOC Analysts** operate those dashboards to triage live alerts, investigate root causes, and issue verdicts. This infrastructure equips Ali to perform authentic, hands-on Tier-1/Tier-2 investigations from **`AGC-011`** through **`AGC-100`**.
 
@@ -34,9 +34,14 @@ All pre-existing Phase-2 phishing rules (`100001`, `100022`, `100004`, `100005`)
 | **`100113`** | **12** (Critical) | Encoded or obfuscated PowerShell (`-enc`, `-encodedcommand`, `-ec`, `-e`, `FromBase64String`, `DownloadString`) via `sysmon_event1` | `T1059.001`, `T1027` | **`AGC-013`**, `AGC-071` |
 | **`100123`** | **13** (Critical) | Abbreviated or slash-prefixed PowerShell `EncodedCommand` flag evasion (`-en`, `-enco`, `-encoded`, `/enc`, `/e`) via `sysmon_event1` | `T1059.001`, `T1027.010` | **`AGC-013`** (Evasion Hardening) |
 | **`100114`** | **10** (High) | Suspicious executable or script (`.exe`, `.bat`, `.cmd`, `.vbs`, `.hta`, `.ps1`) launched from `\Temp\` or `\Users\Public\` | `T1204.002`, `T1059` | **`AGC-014`** |
-| **`100115`** | **11** (High) | Signed binary proxy execution (`rundll32`, `regsvr32`, `certutil`) with suspicious flags (`scrobj.dll`, `-urlcache`, `javascript:`, `http://`) | `T1218.011`, `T1218.010`, `T1105` | **`AGC-015`** |
+| **`100124`** | **12** (Critical) | PE executable (`.exe`, `.dll`, `.scr`, `.com`) dropped in `\Temp\`, `\Users\Public\`, or `\ProgramData\` via Sysmon EID 11 (updater-noise tuned) | `T1105`, `T1204.002` | **`AGC-014`** (Staging Hardening) |
+| **`100115`** | **11** (High) | Signed binary proxy execution (`rundll32`, `regsvr32`, `certutil`) with suspicious flags (`javascript:`, `mshtml`, `RunHTMLApplication`, `scrobj.dll`, `-urlcache`, `http://`) | `T1218.011`, `T1218.010`, `T1105` | **`AGC-015`** |
+| **`100125`** | **13** (Critical) | Signed proxy binary (`rundll32.exe`, `regsvr32.exe`) spawns script interpreter (`cmd`, `powershell`, `mshta`, `wscript`) | `T1218.011`, `T1218.010`, `T1059` | **`AGC-015`** (LOLBin Hardening) |
 | **`100116`** | **11** (High) | WMI provider (`wmiprvse.exe`) spawns script interpreter (`cmd`, `powershell`, `mshta`, `wscript`) | `T1047` | **`AGC-016`**, `AGC-046` |
+| **`100126`** | **13** (Critical) | Caller invoking WMI/CIM `Win32_Process.Create` (`Invoke-WmiMethod`, `Invoke-CimMethod`, `wmic process call create`) | `T1047`, `T1059.001` | **`AGC-016`** (Attribution Hardening) |
 | **`100117`** | **10** (High) | Scheduled task creation via `schtasks.exe /create` | `T1053.005` | **`AGC-017`**, `AGC-020` |
+| **`100127`** | **12** (Critical) | Non-Microsoft Scheduled Task registered via TaskScheduler Operational EID `106` (catches both `schtasks` and COM `Register-ScheduledTask` bypasses) | `T1053.005` | **`AGC-017`** (COM Bypass Hardening) |
+| **`100128`** | **12** (Critical) | Windows Defender Malware / EICAR Detection (EID `1116`) and Remediation (EID `1117`) forwarded from `Windows Defender/Operational` | Pipeline Validation | **`AGC-018`** (End-to-End Pipeline Pass) |
 | **`100118`** | **9** (Medium-High) | Suspicious script or HTA file (`.hta`, `.vbs`, `.ps1`, `.bat`, `.js`) created inside `\Temp\` or `\Users\Public\` (`Sysmon EID 11` / Rule `61613`) | `T1218.005`, `T1105` | **`AGC-011`**, `AGC-014` |
 | **`100119`** | **12** (Critical) | Registry Run / RunOnce key modification (`Sysmon EID 13` / Rule `61615`) | `T1547.001` | `AGC-019` |
 | **`100120`** | **13** (Critical) | Windows Security Event Log cleared (`Event ID 1102`) | `T1070.001` | `AGC-067` |

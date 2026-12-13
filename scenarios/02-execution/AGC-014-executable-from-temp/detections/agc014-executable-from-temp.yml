@@ -1,0 +1,64 @@
+title: Suspicious PE Executable Dropped or Launched from User-Writable Temp/Public Directory
+id: 9f41e8c0-3b2a-4d19-a714-014agc014001
+status: test
+description: |
+  Detects PE executables (.exe, .dll, .scr, .com) dropped into or launched from
+  user-writable staging paths (\Temp\, \Users\Public\, \ProgramData\) while
+  filtering common Microsoft updater noise. High-priority triage focuses on
+  unsigned binaries, Mark-of-the-Web (ZoneId=3) ADS presence, renamed system
+  binaries (T1036.003), and immediate outbound network egress (Sysmon EID 3).
+  Built for Ashford Grove SOC Scenario AGC-014 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-014-executable-from-temp
+  - https://attack.mitre.org/techniques/T1204/002/
+  - https://attack.mitre.org/techniques/T1105/
+  - https://attack.mitre.org/techniques/T1036/003/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-10
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.command_and_control
+  - attack.t1204.002
+  - attack.t1036.003
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_temp_exec:
+    Image|re: '(?i)(\\Temp\\|\\Users\\Public\\|\\ProgramData\\).*\.(exe|scr|com)$'
+  filter_known_updaters:
+    Image|endswith:
+      - '\OneDriveSetup.exe'
+      - '\MicrosoftEdgeUpdate.exe'
+      - '\OfficeClickToRun.exe'
+      - '\TeamsUpdate.exe'
+  condition: selection_temp_exec and not filter_known_updaters
+falsepositives:
+  - Legitimate software installers, updaters, and self-extracting archives running from %TEMP%
+  - Always verify Authenticode signature status, PE OriginalFileName mismatch, Mark-of-the-Web (Zone.Identifier), and outbound EID 3 egress before escalating.
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL (Drop -> Execute -> Network Egress Correlation) ---
+# index=sysmon (EventCode=11 OR EventCode=1 OR EventCode=3)
+# | eval target=coalesce(TargetFilename, Image)
+# | where match(target, "(?i)(\\\\Temp\\\\|\\\\Users\\\\Public\\\\|\\\\ProgramData\\\\).*\\.(exe|dll|scr)$")
+# | where NOT match(target, "(?i)(OneDriveSetup|MicrosoftEdgeUpdate|OfficeClickToRun)\\.exe$")
+# | stats values(EventCode) as eids values(OriginalFileName) as orig_name values(DestinationIp) as dst_ips by host User target
+# | sort - eids
+#
+# --- Microsoft Sentinel KQL (MDE DeviceProcessEvents + Signature + MotW Focus) ---
+# DeviceProcessEvents
+# | where FolderPath matches regex @"(?i)(\\Temp\\|\\Users\\Public\\|\\ProgramData\\).*\.exe$"
+# | where FileName !in~ ("OneDriveSetup.exe", "MicrosoftEdgeUpdate.exe", "OfficeClickToRun.exe")
+# | join kind=leftouter (
+#     DeviceFileCertificateInfo | project SHA1, IsSigned, IsTrusted, Signer
+# ) on SHA1
+# | project Timestamp, DeviceName, AccountName, FolderPath, ProcessVersionInfoOriginalFileName, IsSigned, Signer, InitiatingProcessFileName
+# | order by Timestamp desc
