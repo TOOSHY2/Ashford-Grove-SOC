@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Ashford Grove Capital — 4-Zone Enterprise SOC Lab Topology</title>
+  <desc id="desc">Ten virtual machines segmented across four isolated internal networks (EXT-SIM-NET, LAN-NET, DMZ-NET, SOC-NET) routed through a default-deny OPNsense firewall with dedicated interfaces and full flow logging.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="0.55" stop-color="#0C1728"/>
+      <stop offset="1" stop-color="#09111E"/>
+    </linearGradient>
+
+    <radialGradient id="topGlow" cx="50%" cy="18%" r="48%">
+      <stop offset="0" stop-color="#F43F5E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="centerGlow" cx="50%" cy="44%" r="36%">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="extZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A0E16"/>
+      <stop offset="1" stop-color="#190910"/>
+    </linearGradient>
+
+    <linearGradient id="fwBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12263A"/>
+      <stop offset="1" stop-color="#0E1C2E"/>
+    </linearGradient>
+
+    <linearGradient id="lanZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1E28"/>
+      <stop offset="1" stop-color="#091620"/>
+    </linearGradient>
+
+    <linearGradient id="dmzZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24190A"/>
+      <stop offset="1" stop-color="#171108"/>
+    </linearGradient>
+
+    <linearGradient id="socZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D1A30"/>
+      <stop offset="1" stop-color="#0A1324"/>
+    </linearGradient>
+
+    <linearGradient id="hostCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111F33"/>
+      <stop offset="1" stop-color="#0C1626"/>
+    </linearGradient>
+
+    <linearGradient id="victimCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#23121E"/>
+      <stop offset="1" stop-color="#121828"/>
+    </linearGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1E293B" fill-opacity="0.75"/>
+    </pattern>
+
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F87171"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2DD4BF"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+
+    <clipPath id="outerFrame">
+      <rect width="1200" height="820" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outerFrame)" font-family="Segoe UI, Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+    <!-- Canvas background & ambient glow -->
+    <rect width="1200" height="820" fill="url(#bg)"/>
+    <rect width="1200" height="820" fill="url(#dotGrid)"/>
+    <rect width="1200" height="820" fill="url(#topGlow)"/>
+    <rect width="1200" height="820" fill="url(#centerGlow)"/>
+    <rect x="0.5" y="0.5" width="1199" height="819" rx="16" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <rect x="0" y="0" width="1200" height="4" fill="#14B8A6"/>
+
+    <!-- ==================== HEADER BAR ==================== -->
+    <text x="34" y="34" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="2.2" fill="#5EEAD4">ASHFORD GROVE CAPITAL  ·  4-ZONE ENTERPRISE SOC TOPOLOGY</text>
+    <text x="34" y="60" font-size="22" font-weight="700" fill="#F8FAFC">Isolated VirtualBox Lab Architecture &amp; Zero-Trust Perimeter Policy</text>
+
+    <!-- Header telemetry badges -->
+    <g font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600">
+      <rect x="774" y="24" width="84" height="28" rx="6" fill="#0F2933" stroke="#14B8A6" stroke-opacity="0.6"/>
+      <text x="816" y="42" fill="#5EEAD4" text-anchor="middle">10 VMs</text>
+
+      <rect x="868" y="24" width="132" height="28" rx="6" fill="#111E33" stroke="#38BDF8" stroke-opacity="0.55"/>
+      <text x="934" y="42" fill="#7DD3FC" text-anchor="middle">4 DEDICATED NICs</text>
+
+      <rect x="1010" y="24" width="156" height="28" rx="6" fill="#2A1219" stroke="#F43F5E" stroke-opacity="0.6"/>
+      <text x="1088" y="42" fill="#FDA4AF" text-anchor="middle">DEFAULT-DENY FW</text>
+    </g>
+
+    <line x1="28" y1="74" x2="1172" y2="74" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- ==================== ROW 1: EXT-SIM-NET (UNTRUSTED) ==================== -->
+    <rect x="330" y="88" width="540" height="114" rx="12" fill="url(#extZone)" stroke="#F43F5E" stroke-width="1.5" stroke-opacity="0.85"/>
+    <!-- Zone top bar -->
+    <circle cx="352" cy="109" r="4.5" fill="#F43F5E"/>
+    <text x="366" y="113" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#FDA4AF">EXT-SIM-NET  ·  10.10.40.0/24</text>
+    <rect x="752" y="98" width="104" height="20" rx="4" fill="#4C0519" stroke="#F43F5E" stroke-opacity="0.7"/>
+    <text x="804" y="112" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#FECDD3" text-anchor="middle">UNTRUSTED</text>
+
+    <!-- Attacker host card -->
+    <rect x="348" y="128" width="504" height="60" rx="8" fill="#130A10" stroke="#F43F5E" stroke-opacity="0.45"/>
+    <text x="364" y="150" font-size="14" font-weight="700" fill="#F8FAFC">EXT-ATTACKER-SIM</text>
+    <rect x="520" y="136" width="96" height="20" rx="4" fill="#2B0E17" stroke="#FB7185" stroke-opacity="0.5"/>
+    <text x="568" y="150" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#FDA4AF" text-anchor="middle">10.10.40.10</text>
+    <text x="836" y="150" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8" text-anchor="end">Kali Linux 2026.2</text>
+    <text x="364" y="174" font-size="12" fill="#CBD5E1">Phishing &amp; Payload HTTP Sink  ·  Credential Harvest Portal  ·  DNS Responder  ·  C2 Listener</text>
+
+    <!-- ==================== PERIMETER BRIDGE (P14-RuleA) ==================== -->
+    <line x1="600" y1="205" x2="600" y2="297" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+
+    <!-- Rule badge centered on bridge -->
+    <rect x="316" y="219" width="568" height="64" rx="8" fill="#190E16" stroke="#F43F5E" stroke-width="1.2"/>
+    <text x="600" y="238" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#FDA4AF" text-anchor="middle">SINGLE LOGGED PERIMETER RULE (P14-RuleA)</text>
+    <text x="600" y="256" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#F8FAFC" text-anchor="middle">COMPROMISED-HOST-01 (10.10.10.103)  &#x21C4;  EXT-ATTACKER-SIM (10.10.40.10)</text>
+    <text x="600" y="273" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" fill="#94A3B8" text-anchor="middle">SMTP (25) · HTTP/S (80/443) · DNS (53) · All other cross-zone traffic DENIED &amp; LOGGED</text>
+
+    <!-- ==================== ROW 2: OPNSENSE PERIMETER FIREWALL ==================== -->
+    <rect x="275" y="302" width="650" height="104" rx="12" fill="url(#fwBox)" stroke="#2DD4BF" stroke-width="2"/>
+    <!-- Top accent glow bar -->
+    <rect x="276" y="303" width="648" height="4" rx="2" fill="#2DD4BF" fill-opacity="0.5"/>
+
+    <!-- Shield icon -->
+    <path d="M 308 322 L 320 327 L 320 338 C 320 346 314 351 308 354 C 302 351 296 346 296 338 L 296 327 Z" fill="#0F766E" stroke="#5EEAD4" stroke-width="1.4"/>
+    <path d="M 303.5 338 L 306.8 341.3 L 313 334.5" fill="none" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="334" y="338" font-size="17" font-weight="700" fill="#F8FAFC">OPNsense-FW</text>
+    <text x="456" y="338" font-size="12.5" fill="#99F6E4">Multi-Homed Perimeter Firewall &amp; Zone Router</text>
+    <rect x="782" y="320" width="124" height="22" rx="5" fill="#0B2D31" stroke="#2DD4BF" stroke-opacity="0.6"/>
+    <text x="844" y="335" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#5EEAD4" text-anchor="middle">OPNsense 26.7</text>
+
+    <text x="334" y="357" font-size="11.5" fill="#94A3B8">Default-deny across all zones  ·  Dedicated virtual NIC per segment (no shared VLAN trunk)  ·  100% flow logging</text>
+
+    <!-- 4 Interface Pills inside Firewall -->
+    <g font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600">
+      <rect x="296" y="370" width="144" height="24" rx="5" fill="#09222A" stroke="#2DD4BF" stroke-opacity="0.65"/>
+      <text x="368" y="386" fill="#5EEAD4" text-anchor="middle">em1 · 10.10.10.1</text>
+
+      <rect x="450" y="370" width="144" height="24" rx="5" fill="#261B0A" stroke="#F59E0B" stroke-opacity="0.65"/>
+      <text x="522" y="386" fill="#FCD34D" text-anchor="middle">em2 · 10.10.20.1</text>
+
+      <rect x="604" y="370" width="144" height="24" rx="5" fill="#0E1F38" stroke="#38BDF8" stroke-opacity="0.65"/>
+      <text x="676" y="386" fill="#7DD3FC" text-anchor="middle">em3 · 10.10.30.1</text>
+
+      <rect x="758" y="370" width="146" height="24" rx="5" fill="#2A0E17" stroke="#F43F5E" stroke-opacity="0.65"/>
+      <text x="831" y="386" fill="#FDA4AF" text-anchor="middle">em4 · 10.10.40.1</text>
+    </g>
+
+    <!-- ==================== ROUTING BUS LINES (FW -> 3 LOWER ZONES) ==================== -->
+    <!-- Left branch: FW -> LAN-NET (center x=324) -->
+    <path d="M 368 406 L 368 430 L 324 430 L 324 480" fill="none" stroke="#2DD4BF" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <rect x="202" y="438" width="244" height="26" rx="5" fill="#0B1F2A" stroke="#14B8A6" stroke-opacity="0.7"/>
+    <text x="324" y="455" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#99F6E4" text-anchor="middle">Trusted LAN Gateway · AD &amp; NAT</text>
+
+    <!-- Middle branch: FW -> DMZ-NET (center x=751) -->
+    <path d="M 522 406 L 522 430 L 751 430 L 751 480" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <rect x="646" y="438" width="210" height="26" rx="5" fill="#24190A" stroke="#F59E0B" stroke-opacity="0.75"/>
+    <text x="751" y="455" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#FDE68A" text-anchor="middle">LAN &#x2192; DMZ · SSH (TCP/22) Only</text>
+
+    <!-- Right branch: FW -> SOC-NET (center x=1027) -->
+    <path d="M 676 406 L 676 420 L 1027 420 L 1027 480" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowBlue)"/>
+    <rect x="910" y="438" width="234" height="26" rx="5" fill="#0E1C33" stroke="#38BDF8" stroke-opacity="0.75"/>
+    <text x="1027" y="455" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#BAE6FD" text-anchor="middle">Telemetry In · Zero Outbound</text>
+
+    <!-- ==================== ROW 3A: LAN-NET (TRUSTED) ==================== -->
+    <rect x="28" y="486" width="592" height="268" rx="12" fill="url(#lanZone)" stroke="#14B8A6" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="48" cy="508" r="4.5" fill="#2DD4BF"/>
+    <text x="62" y="512" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#5EEAD4">LAN-NET  ·  10.10.10.0/24  ·  ashfordgrove.local</text>
+    <rect x="526" y="497" width="80" height="20" rx="4" fill="#093433" stroke="#2DD4BF" stroke-opacity="0.65"/>
+    <text x="566" y="511" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#99F6E4" text-anchor="middle">TRUSTED</text>
+
+    <!-- LAN Top Row: 3 equal cards (width=180, gap=12, start x=44) -->
+    <!-- Card 1: AD-DC-01 -->
+    <rect x="44" y="528" width="180" height="92" rx="8" fill="url(#hostCard)" stroke="#1E3A4C"/>
+    <text x="56" y="549" font-size="13" font-weight="700" fill="#F8FAFC">AD-DC-01</text>
+    <text x="212" y="549" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#5EEAD4" text-anchor="end">10.10.10.10</text>
+    <text x="56" y="569" font-size="11" fill="#94A3B8">Windows Server 2022</text>
+    <text x="56" y="587" font-size="11" fill="#CBD5E1">Active Directory · DNS</text>
+    <text x="56" y="605" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" fill="#64748B">Kerberos · GPO · Wazuh</text>
+
+    <!-- Card 2: WIN-CLIENT-01 -->
+    <rect x="236" y="528" width="180" height="92" rx="8" fill="url(#hostCard)" stroke="#1E3A4C"/>
+    <text x="248" y="549" font-size="13" font-weight="700" fill="#F8FAFC">WIN-CLIENT-01</text>
+    <text x="404" y="549" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#5EEAD4" text-anchor="end">.101</text>
+    <text x="248" y="569" font-size="11" fill="#94A3B8">Windows 11 Pro</text>
+    <text x="248" y="587" font-size="11" fill="#CBD5E1">Employee Workstation</text>
+    <text x="248" y="605" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" fill="#64748B">10.10.10.101 · Sysmon</text>
+
+    <!-- Card 3: WIN-CLIENT-02 -->
+    <rect x="428" y="528" width="180" height="92" rx="8" fill="url(#hostCard)" stroke="#1E3A4C"/>
+    <text x="440" y="549" font-size="13" font-weight="700" fill="#F8FAFC">WIN-CLIENT-02</text>
+    <text x="596" y="549" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#5EEAD4" text-anchor="end">.102</text>
+    <text x="440" y="569" font-size="11" fill="#94A3B8">Windows 11 Pro</text>
+    <text x="440" y="587" font-size="11" fill="#CBD5E1">IT-Support Workstation</text>
+    <text x="440" y="605" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" fill="#64748B">10.10.10.102 · Sysmon</text>
+
+    <!-- LAN Bottom Row: 2 wider cards (Victim highlighted + MGMT) -->
+    <!-- Card 4: COMPROMISED-HOST-01 (Patient Zero) -->
+    <rect x="44" y="632" width="320" height="106" rx="8" fill="url(#victimCard)" stroke="#F43F5E" stroke-width="1.5"/>
+    <rect x="44" y="632" width="5" height="106" rx="2" fill="#F43F5E"/>
+    <text x="60" y="654" font-size="13.5" font-weight="700" fill="#F8FAFC">COMPROMISED-HOST-01</text>
+    <rect x="266" y="640" width="88" height="20" rx="4" fill="#4C0519" stroke="#FB7185" stroke-opacity="0.7"/>
+    <text x="310" y="654" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#FECDD3" text-anchor="middle">FOOTHOLD</text>
+    <text x="60" y="675" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#FDA4AF">10.10.10.103  ·  Windows 11 Pro (25H2)</text>
+    <text x="60" y="696" font-size="11.5" fill="#E2E8F0">Phishing Victim &amp; Primary Execution Target</text>
+    <text x="60" y="718" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" fill="#94A3B8">Sysmon · Defender · TaskSched · Wazuh Agent 004</text>
+
+    <!-- Card 5: MGMT-GUI-TEMP -->
+    <rect x="376" y="632" width="232" height="106" rx="8" fill="url(#hostCard)" stroke="#1E3A4C"/>
+    <text x="390" y="654" font-size="13.5" font-weight="700" fill="#F8FAFC">MGMT-GUI-TEMP</text>
+    <text x="390" y="675" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#5EEAD4">10.10.10.20  ·  Ubuntu 24.04</text>
+    <text x="390" y="696" font-size="11.5" fill="#CBD5E1">SOC Analyst Admin Console</text>
+    <text x="390" y="718" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" fill="#94A3B8">Wazuh UI · OPNsense UI</text>
+
+    <!-- ==================== ROW 3B: DMZ-NET (EXPOSED) ==================== -->
+    <rect x="636" y="486" width="230" height="268" rx="12" fill="url(#dmzZone)" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="656" cy="508" r="4.5" fill="#F59E0B"/>
+    <text x="670" y="512" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#FCD34D">DMZ-NET</text>
+    <rect x="782" y="497" width="70" height="20" rx="4" fill="#451A03" stroke="#F59E0B" stroke-opacity="0.7"/>
+    <text x="817" y="511" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#FDE68A" text-anchor="middle">EXPOSED</text>
+    <text x="652" y="531" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" fill="#F59E0B" fill-opacity="0.9">10.10.20.0/24</text>
+
+    <!-- DMZ Host Card -->
+    <rect x="652" y="544" width="198" height="132" rx="8" fill="#18120B" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="666" y="568" font-size="14" font-weight="700" fill="#F8FAFC">DMZ-LINUX-01</text>
+    <text x="666" y="588" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#FCD34D">10.10.20.10</text>
+    <text x="666" y="610" font-size="11.5" fill="#94A3B8">Ubuntu 24.04 Server</text>
+    <line x1="666" y1="622" x2="836" y2="622" stroke="#3B2B15"/>
+    <text x="666" y="642" font-size="11.5" fill="#E2E8F0">nginx Public Web App</text>
+    <text x="666" y="661" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" fill="#CBD5E1">OpenSSH · auditd · Agent</text>
+
+    <!-- DMZ Posture Note -->
+    <rect x="652" y="688" width="198" height="50" rx="7" fill="#1E150A" stroke="#78350F"/>
+    <text x="751" y="709" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#FBBF24" text-anchor="middle">DMZ PIVOT SURFACE</text>
+    <text x="751" y="726" font-size="10.5" fill="#CBD5E1" text-anchor="middle">Inbound TCP/22 logged only</text>
+
+    <!-- ==================== ROW 3C: SOC-NET (MONITORING) ==================== -->
+    <rect x="882" y="486" width="290" height="268" rx="12" fill="url(#socZone)" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="902" cy="508" r="4.5" fill="#38BDF8"/>
+    <text x="915" y="512" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.2" fill="#7DD3FC">SOC-NET · 10.10.30.0/24</text>
+    <rect x="1088" y="497" width="70" height="20" rx="4" fill="#0C2A4D" stroke="#38BDF8" stroke-opacity="0.7"/>
+    <text x="1123" y="511" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#BAE6FD" text-anchor="middle">MONITOR</text>
+
+    <!-- SOC Card 1: WAZUH-SIEM-01 -->
+    <rect x="898" y="530" width="258" height="98" rx="8" fill="#0D192B" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="912" y="553" font-size="14" font-weight="700" fill="#F8FAFC">WAZUH-SIEM-01</text>
+    <text x="1142" y="553" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#7DD3FC" text-anchor="end">10.10.30.10</text>
+    <text x="912" y="574" font-size="11.5" fill="#CBD5E1">Wazuh SIEM / EDR · OpenSearch</text>
+    <text x="912" y="594" font-size="11" fill="#94A3B8">Tier-1 Dashboard · Rules 100110–100128</text>
+    <text x="912" y="614" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" fill="#38BDF8">Ports 1514 / 1515 / 443 · Ubuntu 24.04</text>
+
+    <!-- SOC Card 2: SECURITY-ONION-01 -->
+    <rect x="898" y="640" width="258" height="98" rx="8" fill="#0D192B" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="912" y="663" font-size="14" font-weight="700" fill="#F8FAFC">SECURITY-ONION-01</text>
+    <text x="1142" y="663" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#7DD3FC" text-anchor="end">10.10.30.20</text>
+    <text x="912" y="684" font-size="11.5" fill="#CBD5E1">Network Security Monitoring (NSM)</text>
+    <text x="912" y="704" font-size="11" fill="#94A3B8">Zeek Protocol Logs · Suricata IDS</text>
+    <text x="912" y="724" font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10" fill="#64748B">Security Onion 2.4 · Passive Mirror</text>
+
+    <!-- ==================== FOOTER LEGEND STRIP ==================== -->
+    <line x1="28" y1="772" x2="1172" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <g font-family="'Cascadia Code', Consolas, 'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">
+      <circle cx="42" cy="795" r="4.5" fill="#F43F5E"/>
+      <text x="54" y="799">Untrusted / Breach Path</text>
+
+      <circle cx="222" cy="795" r="4.5" fill="#2DD4BF"/>
+      <text x="234" y="799">Trusted Corporate LAN</text>
+
+      <circle cx="394" cy="795" r="4.5" fill="#F59E0B"/>
+      <text x="406" y="799">Exposed DMZ</text>
+
+      <circle cx="504" cy="795" r="4.5" fill="#38BDF8"/>
+      <text x="516" y="799">One-Way SOC Telemetry</text>
+
+      <text x="1172" y="799" fill="#64748B" text-anchor="end">Oracle VirtualBox 7.2.8 · Ryzen 7 9700X · 64 GB DDR5 · 100% Open Source</text>
+    </g>
+  </g>
+</svg>

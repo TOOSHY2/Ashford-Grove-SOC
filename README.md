@@ -122,47 +122,9 @@ Three readers want three different things from a portfolio. Pick the path that m
 
 Ten virtual machines across four network zones, each zone on its own dedicated firewall interface. The attacker is architecturally outside; the only way in is one logged rule.
 
-```mermaid
-flowchart TB
-    subgraph EXT["EXT-SIM-NET · 10.10.40.0/24 · UNTRUSTED"]
-        ATK["EXT-ATTACKER-SIM · 10.10.40.10<br/>Kali Linux<br/>phishing sink · credential portal · DNS · C2 sink"]
-    end
-
-    FW["OPNsense-FW<br/>default-deny · every flow logged<br/>.1 on each zone"]
-
-    subgraph LAN["LAN-NET · 10.10.10.0/24 · TRUSTED"]
-        DC["AD-DC-01 · 10.10.10.10<br/>domain controller · ashfordgrove.local"]
-        W1["WIN-CLIENT-01 · 10.10.10.101<br/>employee workstation"]
-        W2["WIN-CLIENT-02 · 10.10.10.102<br/>IT-support workstation"]
-        CH["COMPROMISED-HOST-01 · 10.10.10.103<br/>phishing victim · every scenario's foothold"]
-        MG["MGMT-GUI-TEMP · 10.10.10.20<br/>browser VM for admin GUIs"]
-    end
-
-    subgraph DMZ["DMZ-NET · 10.10.20.0/24 · EXPOSED"]
-        WEB["DMZ-LINUX-01 · 10.10.20.10<br/>nginx · SSH · auditd"]
-    end
-
-    subgraph SOC["SOC-NET · 10.10.30.0/24 · MONITORING"]
-        WZ["WAZUH-SIEM-01 · 10.10.30.10<br/>SIEM / EDR"]
-        SO["SECURITY-ONION-01 · 10.10.30.20<br/>Zeek · Suricata"]
-    end
-
-    ATK <==>|"COMPROMISED-HOST-01 → EXT-ATTACKER-SIM<br/>SMTP · HTTP/S · DNS<br/>the single rule that crosses the perimeter"| FW
-    FW --- LAN
-    FW -->|"LAN → DMZ<br/>SSH 22 only"| DMZ
-    FW -. "telemetry in, nothing out" .-> SOC
-
-    classDef zoneExt fill:#3b0d0d,stroke:#ef4444,color:#fee2e2
-    classDef zoneLan fill:#0b1f2a,stroke:#0F766E,color:#ccfbf1
-    classDef zoneDmz fill:#2a1d0b,stroke:#f59e0b,color:#fef3c7
-    classDef zoneSoc fill:#101a2e,stroke:#60a5fa,color:#dbeafe
-    classDef fw fill:#1f2937,stroke:#e5e7eb,color:#f9fafb,stroke-width:2px
-    class EXT zoneExt
-    class LAN zoneLan
-    class DMZ zoneDmz
-    class SOC zoneSoc
-    class FW fw
-```
+<p align="center">
+  <img src="assets/lab-topology.svg" alt="Ashford Grove Capital — 4-Zone Enterprise SOC Lab Topology (10 VMs across EXT-SIM-NET, LAN-NET, DMZ-NET, and SOC-NET behind OPNsense-FW)" width="100%">
+</p>
 
 | Zone | Contents | Trust posture |
 |---|---|---|
@@ -639,6 +601,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 ├── attack-navigator-layer.json        Master ATT&CK Navigator layer — all 100 scenarios merged
 ├── assets/
 │   ├── banner.svg                     Portfolio header banner
+│   ├── lab-topology.svg               Custom 4-zone enterprise SOC architecture diagram (10 VMs & OPNsense policy)
 │   └── virtualbox-lab-environment.jpg VirtualBox 10-VM lab topology overview
 ├── docs/
 │   ├── 01-architecture.md             Zones, hosts, addressing, firewall policy, topology diagram
