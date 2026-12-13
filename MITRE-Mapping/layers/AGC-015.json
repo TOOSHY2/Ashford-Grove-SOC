@@ -1,12 +1,12 @@
 {
-    "name": "AGC-015 — Signed Binary Proxy Execution (rundll32)",
+    "name": "AGC-015 — Signed Binary Proxy Execution (rundll32 / certutil / regsvr32)",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-015: rundll32.exe javascript:/mshtml proxy execution. Verdict: True Positive, Confidence: High.",
+    "description": "Phase 2 Live Hand-Executed by Ali Hayder Fawzi (TOOSHY2) with Tier-3 AI Detection Engineering Assistance | AGC-015: Multi-LOLBin proxy execution (rundll32 javascript:/mshtml, certutil -urlcache ingress, regsvr32 Squiblydoo remote .sct spawning cmd.exe PID 3840). Caught by Wazuh Rules 100125 (Lvl 13), 100115 (Lvl 11), and Defender 100128 (Lvl 12). Verdict: True Positive, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",
@@ -28,12 +28,56 @@
         {
             "techniqueID": "T1218.011",
             "tactic": "defense-evasion",
-            "color": "#ffe766ff",
-            "comment": "AGC-015: rundll32.exe (PID 4932) invoked with javascript:\"\\..\\mshtml,RunHTMLApplication\" proxy pattern. CommandLine-based detection — binary signature and hash are legitimate Microsoft. Near-zero FP rate for javascript: protocol handler pattern. Verdict: True Positive, Confidence: High.",
+            "color": "#8ec843ff",
+            "comment": "AGC-015 (Phase 2 Live): Microsoft-signed rundll32.exe (PID 1400) invoked with javascript:\"\\..\\mshtml,RunHTMLApplication\" — caught by Wazuh Rule 100115 (Lvl 11) and Windows Defender Rule 100128 (Lvl 12) with 0 FP on legit rundll32 user32.dll control. Verdict: True Positive, Confidence: Critical.",
             "enabled": true,
             "metadata": [],
             "links": [],
             "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1218.010",
+            "tactic": "defense-evasion",
+            "color": "#8ec843ff",
+            "comment": "AGC-015 (Phase 2 Live): regsvr32.exe (PID 9504, Doc oj4Cb6IBQNVPGHOHWMyq) executed Squiblydoo remote COM scriptlet (/agc015-stage2.sct via scrobj.dll, 5-tuple correlated srcport 54993 across Sysmon EID 3, OPNsense P14-RuleA, and Kali http.log). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1059.003",
+            "tactic": "execution",
+            "color": "#8ec843ff",
+            "comment": "AGC-015 (Phase 2 Live): regsvr32.exe (PID 9504) spawned child cmd.exe (PID 3840) via remote Squiblydoo VBScript — caught live by Tier-3 Hardening Rule 100125 (Lvl 13, Doc oz4Cb6IBQNVPGHOHWMyq). Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "AGC-015 (Phase 2 Live): certutil.exe -urlcache -split -f (PID 4968) pulled /agc015-stage2.txt from 10.10.40.10:80 bearing Microsoft-CryptoAPI/10.0 and CertUtil URL Agent UAs. Verdict: True Positive, Confidence: Critical.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1071.001",
+            "tactic": "command-and-control",
+            "color": "#ffe766ff",
+            "comment": "AGC-015 (Phase 2 Live): Outbound HTTP/80 flows across OPNsense P14-RuleA logged on EXT-ATTACKER-SIM bearing CertUtil URL Agent and MSIE 7.0 / Trident/7.0 UAs. Verdict: True Positive, Confidence: High.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": false,
             "score": 75
         }
     ],

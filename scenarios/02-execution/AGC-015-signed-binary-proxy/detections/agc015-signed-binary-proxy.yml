@@ -1,0 +1,80 @@
+title: Signed Binary Proxy Execution via Rundll32, Regsvr32 (Squiblydoo), or Certutil Ingress
+id: 7e23c9a1-4b51-48c2-9d15-015agc015001
+status: test
+description: |
+  Detects Living-off-the-Land (LOLBin) signed binary proxy execution using
+  rundll32.exe (javascript:/mshtml/RunHTMLApplication), regsvr32.exe (scrobj.dll
+  Squiblydoo remote COM scriptlet), or certutil.exe (-urlcache ingress transfer),
+  as well as proxy binaries spawning script interpreters.
+  Built for Ashford Grove SOC Scenario AGC-015 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-015-signed-binary-proxy
+  - https://attack.mitre.org/techniques/T1218/011/
+  - https://attack.mitre.org/techniques/T1218/010/
+  - https://lolbas-project.github.io/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-13
+tags:
+  - attack.defense_evasion
+  - attack.execution
+  - attack.command_and_control
+  - attack.t1218.011
+  - attack.t1218.010
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_rundll_proxy:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains:
+      - 'javascript:'
+      - 'vbscript:'
+      - 'mshtml'
+      - 'RunHTMLApplication'
+  selection_regsvr_squiblydoo:
+    Image|endswith: '\regsvr32.exe'
+    CommandLine|contains|all:
+      - 'scrobj.dll'
+      - 'http'
+  selection_certutil_dl:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+      - '-urlcache'
+      - '/urlcache'
+      - 'verifyctl'
+  selection_proxy_child:
+    ParentImage|endswith:
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\mshta.exe'
+  condition: 1 of selection_*
+falsepositives:
+  - Very low for javascript:/mshtml and scrobj.dll HTTP patterns (near-zero FP).
+  - Administrative certutil CRL verification may occasionally use -urlcache; inspect URL destination and User-Agent.
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL ---
+# index=sysmon EventCode=1
+# | where (match(lower(Image), "\\\\(rundll32|regsvr32|certutil)\\.exe$")
+#          AND match(lower(CommandLine), "(javascript:|vbscript:|mshtml|runhtmlapplication|scrobj\\.dll|-urlcache|http://|https://)"))
+#      OR (match(lower(ParentImage), "\\\\(rundll32|regsvr32)\\.exe$")
+#          AND match(lower(Image), "\\\\(cmd|powershell|pwsh|mshta)\\.exe$"))
+# | table _time host User ParentImage Image ProcessId CommandLine
+#
+# --- Microsoft Sentinel KQL ---
+# DeviceProcessEvents
+# | where (FileName in~ ("rundll32.exe","regsvr32.exe","certutil.exe")
+#          and ProcessCommandLine has_any ("javascript:","vbscript:","mshtml","RunHTMLApplication","scrobj.dll","-urlcache","http://","https://"))
+#      or (InitiatingProcessFileName in~ ("rundll32.exe","regsvr32.exe")
+#          and FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","mshta.exe"))
+# | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
