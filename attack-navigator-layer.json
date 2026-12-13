@@ -20,12 +20,12 @@
             "name": "categories"
         },
         {
-            "value": "2026-12-01",
+            "value": "2026-12-13",
             "name": "generated"
         }
     ],
     "sorting": 3,
-    "description": "Merged MITRE ATT&CK coverage from all 100 AGC scenarios (Phase 2 synced through AGC-010). 91 unique technique-tactic pairs (83 distinct techniques) across 12 tactics. Scores: Critical (100/green) = conclusive evidence, High (75-85/yellow) = strong evidence, Medium (50/red) = correlated lead.",
+    "description": "Merged MITRE ATT&CK coverage from all 100 AGC scenarios (Phase 2 synced through AGC-018 — 01-Phishing 10/10 & 02-Execution 8/8 complete). 94 unique technique-tactic pairs (86 distinct techniques) across 12 tactics. Scores: Critical (100/green) = conclusive evidence, High (75-85/yellow) = strong evidence, Medium (50/red) = correlated lead.",
     "showTacticRowBackground": true,
     "links": [],
     "selectVisibleTechniques": false,
@@ -57,7 +57,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -68,7 +68,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -145,7 +145,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -156,7 +156,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -178,19 +178,19 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
             "techniqueID": "T1027.010",
             "tactic": "defense-evasion",
-            "color": "#ff6666ff",
-            "comment": "Scenarios: AGC-071. Merged from individual layers.",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-013, 071. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 50
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1033",
@@ -202,6 +202,28 @@
             "links": [],
             "showSubtechniques": false,
             "score": 50
+        },
+        {
+            "techniqueID": "T1036.003",
+            "tactic": "defense-evasion",
+            "color": "#ffe766ff",
+            "comment": "Scenarios: AGC-011, 014. Merged from individual layers.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 80
+        },
+        {
+            "techniqueID": "T1036.005",
+            "tactic": "defense-evasion",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-012. Merged from individual layers.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1039",
@@ -255,7 +277,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -266,19 +288,19 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
             "techniqueID": "T1053.005",
             "tactic": "execution",
-            "color": "#ffe766ff",
+            "color": "#8ec843ff",
             "comment": "Scenarios: AGC-017. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 75
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1053.005",
@@ -288,7 +310,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -299,7 +321,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -317,34 +339,34 @@
             "techniqueID": "T1059.001",
             "tactic": "execution",
             "color": "#8ec843ff",
-            "comment": "Scenarios: AGC-012, 013, 055, 056, 077, 081. Merged from individual layers.",
+            "comment": "Scenarios: AGC-012, 013, 016, 017, 055, 056, 077, 081. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
             "techniqueID": "T1059.003",
             "tactic": "execution",
-            "color": "#ffe766ff",
-            "comment": "Scenarios: AGC-011. Merged from individual layers.",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-011, 015, 016, 017. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 75
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1059.005",
             "tactic": "execution",
-            "color": "#ffe766ff",
-            "comment": "Scenarios: AGC-007. Merged from individual layers.",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-007, 011. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 75
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1069.001",
@@ -376,7 +398,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -387,7 +409,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -398,7 +420,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -416,11 +438,11 @@
             "techniqueID": "T1071.001",
             "tactic": "command-and-control",
             "color": "#8ec843ff",
-            "comment": "Scenarios: AGC-004, 005, 006, 008, 009, 051, 055, 056, 077. Merged from individual layers.",
+            "comment": "Scenarios: AGC-004, 005, 006, 008, 009, 012, 013, 014, 015, 016, 017, 051, 055, 056, 077. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -431,7 +453,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -453,7 +475,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -475,7 +497,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -486,7 +508,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -541,7 +563,18 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
+            "score": 100
+        },
+        {
+            "techniqueID": "T1105",
+            "tactic": "command-and-control",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-011, 012, 013, 014, 015, 016, 017. Merged from individual layers.",
+            "enabled": true,
+            "metadata": [],
+            "links": [],
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -552,7 +585,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -596,7 +629,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -618,7 +651,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -629,7 +662,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -640,7 +673,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -662,30 +695,30 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
             "techniqueID": "T1218.010",
             "tactic": "defense-evasion",
-            "color": "#ff6666ff",
-            "comment": "Scenarios: AGC-079. Merged from individual layers.",
+            "color": "#8ec843ff",
+            "comment": "Scenarios: AGC-015, 079. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 50
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1218.011",
             "tactic": "defense-evasion",
-            "color": "#ffe766ff",
+            "color": "#8ec843ff",
             "comment": "Scenarios: AGC-015. Merged from individual layers.",
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
-            "score": 75
+            "showSubtechniques": true,
+            "score": 100
         },
         {
             "techniqueID": "T1482",
@@ -706,7 +739,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -739,7 +772,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -750,7 +783,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -772,7 +805,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -783,7 +816,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -794,7 +827,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -805,7 +838,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -816,7 +849,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -827,7 +860,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -838,7 +871,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 85
         },
         {
@@ -849,7 +882,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -860,7 +893,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -871,7 +904,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -882,7 +915,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 50
         },
         {
@@ -904,7 +937,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 50
         },
         {
@@ -926,7 +959,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -937,7 +970,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -948,7 +981,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -959,7 +992,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -970,7 +1003,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 100
         },
         {
@@ -1003,7 +1036,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -1014,7 +1047,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -1025,7 +1058,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -1036,7 +1069,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         },
         {
@@ -1047,7 +1080,7 @@
             "enabled": true,
             "metadata": [],
             "links": [],
-            "showSubtechniques": false,
+            "showSubtechniques": true,
             "score": 75
         }
     ],

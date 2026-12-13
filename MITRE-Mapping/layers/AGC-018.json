@@ -1,12 +1,12 @@
 {
-    "name": "AGC-018 — EICAR Safe Detection Test",
+    "name": "AGC-018 — EICAR Safe Detection Pipeline Validation",
     "versions": {
         "attack": "16",
         "navigator": "4.9.5",
         "layer": "4.5"
     },
     "domain": "enterprise-attack",
-    "description": "Disclosure: Executed & documented by Claude Code under direction and review by Ali. | AGC-018: EICAR pipeline validation test. Not an ATT&CK technique. Verdict: Pipeline Pass, Confidence: High.",
+    "description": "Phase-2 Live Pipeline Validation by Ali Hayder Fawzi (TOOSHY2) with AI Tier-3 detection engineering assistance. | AGC-018: Standard 68-byte EICAR validation (local + Kali HTTP across OPNsense P14-RuleA) closed Phase-1's SIEM gap (Wazuh Rule 100128 Lvl 12 firing on Defender EID 1116 & EID 1117, 22.91s Quarantine SLA PASS) while exposing a live silent RTP-disabled sensor degradation (EID 5001 / Tamper Protection EID 5013). Non-adversarial pipeline control (no ATT&CK technique mapped). Verdict: Pipeline Pass, Confidence: Critical.",
     "filters": {
         "platforms": [
             "Windows",

@@ -1,0 +1,45 @@
+title: Windows Defender Malware or EICAR Pipeline Validation Detection & Remediation (EID 1116 / 1117)
+id: 5a89d3e2-7f04-4c18-a918-018agc018001
+status: stable
+description: |
+  Detects Windows Defender Antimalware detections (Event ID 1116) and remediation
+  actions (Event ID 1117) forwarded from Microsoft-Windows-Windows Defender/Operational,
+  validating end-to-end Endpoint-to-SIEM alert propagation using EICAR test controls
+  and alerting on real endpoint malware detections.
+  Built for Ashford Grove SOC Scenario AGC-018 with AI engineering assistance
+  under the direction, testing, and review of Ali Hayder Fawzi (TOOSHY2).
+references:
+  - https://github.com/TOOSHY2/Ashford-Grove-SOC/tree/main/scenarios/02-execution/AGC-018-eicar-detection-test
+  - https://www.eicar.org/download-anti-malware-testfile/
+author: Ali Hayder Fawzi (TOOSHY2) with AI Detection Engineering Assistance
+date: 2026-12-13
+tags:
+  - detection.pipeline_validation
+logsource:
+  product: windows
+  service: windefend
+detection:
+  selection_detect_remediate:
+    EventID:
+      - 1116
+      - 1117
+  condition: selection_detect_remediate
+falsepositives:
+  - Authorized EICAR pipeline validation tests (document scheduled test window as Pipeline Pass).
+level: high
+
+# ==============================================================================
+# PORTABLE SIEM QUERIES (Splunk SPL & Microsoft Sentinel KQL)
+# ==============================================================================
+#
+# --- Splunk SPL (Endpoint-to-SIEM Latency & Pipeline SLA Verification) ---
+# index=wineventlog source="Microsoft-Windows-Windows Defender/Operational" (EventCode=1116 OR EventCode=1117)
+# | stats min(_time) as first_detect max(_time) as remediated values(Threat_Name) as threat values(Path) as paths by host
+# | eval remediate_delta_sec = round(remediated - first_detect, 2)
+# | table host threat first_detect remediated remediate_delta_sec paths
+#
+# --- Microsoft Sentinel KQL ---
+# Event
+# | where EventLog == "Microsoft-Windows-Windows Defender/Operational" and EventID in (1116, 1117)
+# | project TimeGenerated, Computer, EventID, RenderedDescription
+# | order by TimeGenerated desc

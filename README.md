@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(17%2F100)-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Status" src="https://img.shields.io/badge/status-phase%201%20complete%20%C2%B7%20phase%202%20(18%2F100)-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Scenarios" src="https://img.shields.io/badge/scenarios-100%2F100%20documented-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-161%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
-  <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-91%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="Screenshots" src="https://img.shields.io/badge/evidence-170%20live%20screenshots-0F766E?style=flat-square&labelColor=0B1220">
+  <img alt="ATT&CK coverage" src="https://img.shields.io/badge/ATT%26CK-94%20technique--tactic%20pairs%20%C2%B7%2012%2F12%20tactics-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="Stack" src="https://img.shields.io/badge/stack-100%25%20open%20source-0F766E?style=flat-square&labelColor=0B1220">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0F766E?style=flat-square&labelColor=0B1220">
 </p>
@@ -256,7 +256,7 @@ Field-by-field guide: [`docs/03-scenario-template.md`](docs/03-scenario-template
 | `AGC-015` | [Signed Binary Proxy Execution (rundll32)](scenarios/02-execution/AGC-015-signed-binary-proxy/README.md) | True Positive | Critical |
 | `AGC-016` | [WMI-Based Local Process Creation](scenarios/02-execution/AGC-016-wmi-process-creation/README.md) | True Positive | Critical |
 | `AGC-017` | [Task-Triggered Suspicious Execution](scenarios/02-execution/AGC-017-task-triggered-execution/README.md) | True Positive | Critical |
-| `AGC-018` | [EICAR Safe Detection Test](scenarios/02-execution/AGC-018-eicar-detection-test/README.md) | Pipeline Pass | High |
+| `AGC-018` | [EICAR Safe Detection Test](scenarios/02-execution/AGC-018-eicar-detection-test/README.md) | Pipeline Pass | Critical |
 
 **03 · Persistence** — 6 scenarios
 
@@ -422,7 +422,7 @@ Same data as a single flat table: [`scenarios/00-index.md`](scenarios/00-index.m
 <table>
 <tr>
 <td align="center" width="25%"><h3>100</h3><sub>scenarios executed<br>and documented</sub></td>
-<td align="center" width="25%"><h3>91</h3><sub>ATT&amp;CK technique–tactic pairs<br>(83 distinct techniques)</sub></td>
+<td align="center" width="25%"><h3>94</h3><sub>ATT&amp;CK technique–tactic pairs<br>(86 distinct techniques)</sub></td>
 <td align="center" width="25%"><h3>12 / 12</h3><sub>ATT&amp;CK tactics<br>evidenced</sub></td>
 <td align="center" width="25%"><h3>20</h3><sub>judgment-track cases<br>(FP · hunt · insider)</sub></td>
 </tr>
@@ -435,7 +435,7 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | **Lifecycle** | 12 (Phishing → Impact & Recovery) | 76 | 70 True Positive · 3 True Positive, qualified (probable / conditional) · 1 Pipeline Pass · 1 Triage Complete · 1 Recovery Complete |
 | **Capstone** | 1 (Full Attack Chain) | 4 | 4 True Positive, multi-phase |
 | **Judgment** | 3 (FP · Hunting · Insider) | 20 | 8 False Positive / Benign · 3 hunts confirmed, 3 refuted for lack of data · 5 confirmed insider violations · 1 access control working |
-| **Confidence** | | 100 | **28 Critical · 55 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
+| **Confidence** | | 100 | **29 Critical · 54 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
 
 **Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) — single source of truth at the repository root; import directly into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 **Per-scenario layers:** [`MITRE-Mapping/layers/`](MITRE-Mapping/layers/) — 99 layers, one per scenario except AGC-076 (recovery closure, no technique); six of them carry no technique because the scenario is a pipeline test or a policy-based insider case.
@@ -448,9 +448,9 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | Phase | What it is | Progress |
 |---|---|:--|
 | **Phase one — directed reference pass** | All 100 scenarios executed and documented with Claude Code as a supporting engine under Ali's direction, each report reviewed before publication and carrying its disclosure line | `██████████` 100 / 100 |
-| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-017` complete · **01-Phishing 10/10 · 02-Execution 7/8** · **161 PNGs**) | `██░░░░░░░░` 17 / 100 |
+| **Phase two — hand-executed track** | Manually executed end-to-end by **Ali (TOOSHY2)** against the live VirtualBox lab with annotated forensic screenshots (`AGC-001` – `AGC-018` complete · **01-Phishing 10/10 · 02-Execution 8/8** · **170 PNGs**) | `██░░░░░░░░` 18 / 100 |
 
-Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-017`). See [Methodology & disclosure](#methodology--disclosure).
+Phase-two progress is counted strictly from completed hand-executed reports backed by live lab screenshot evidence (`AGC-001` through `AGC-018`). See [Methodology & disclosure](#methodology--disclosure).
 
 </details>
 
@@ -620,7 +620,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
     └── 01-phishing/ … 16-insider-threat/
         └── AGC-XXX-<name>/
             ├── README.md              The complete scenario report
-            └── screenshots/           Phase-two live forensic evidence images (161 PNGs across AGC-001–AGC-017)
+            └── screenshots/           Phase-two live forensic evidence images (170 PNGs across AGC-001–AGC-018)
 ```
 
 ---
@@ -636,7 +636,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 | [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md) | Custom Wazuh SOC Operations Dashboard & Tier-3 detection rules (`100110`–`100128`) engineered to support Tier-1 triage (`AGC-011`–`AGC-100`) |
 | [`VMS/README.md`](VMS/README.md) | Complete host hardware baseline (`Ryzen 7 9700X` / `64 GB RAM`), 10-VM resource allocation matrix, official ISO download links, local directory structure & 18 golden snapshots |
 | [`scenarios/00-index.md`](scenarios/00-index.md) | Flat 100-scenario index with verdict and confidence distributions |
-| [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (91 technique–tactic pairs, 83 distinct techniques, 12 tactics) |
+| [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (94 technique–tactic pairs, 86 distinct techniques, 12 tactics · synced through `AGC-018`) |
 
 ---
 
