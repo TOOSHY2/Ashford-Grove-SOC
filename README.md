@@ -202,7 +202,7 @@ Everything else is denied and logged.
 
 </details>
 
-Full specification, including the box-drawing topology diagram: [`docs/01-architecture.md`](docs/01-architecture.md)
+Full specification, including the box-drawing topology diagram: [`docs/01-architecture.md`](docs/01-architecture.md) · Physical hardware partitioning, all 10 VM specs, ISO download links & snapshot hierarchy: [`VMS/README.md`](VMS/README.md)
 
 ---
 
@@ -650,6 +650,8 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 │   └── templates/                     Copy-paste scenario skeletons (standard and full-chain)
 ├── MITRE-Mapping/
 │   └── layers/                        99 per-scenario Navigator layers (AGC-001 – AGC-100)
+├── VMS/
+│   └── README.md                      Host hardware specs, 10-VM resource partitioning, ISO links & 18 golden snapshots
 └── scenarios/
     ├── 00-index.md                    All 100 scenarios: ID, category, verdict, confidence
     └── 01-phishing/ … 16-insider-threat/
@@ -668,7 +670,8 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 | [`docs/02-attack-narrative.md`](docs/02-attack-narrative.md) | The breach story and the reasoning behind scenario numbering and execution order |
 | [`docs/03-scenario-template.md`](docs/03-scenario-template.md) | Field-by-field guide to the scenario format, chain notation, structural variants |
 | [`docs/04-detection-tuning-log.md`](docs/04-detection-tuning-log.md) | Detection rules tuned after false positives (empty until a false positive produces a real rule change) |
-| [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md) | Custom Wazuh SOC Operations Dashboard & Tier-3 detection rules (`100110`–`100120`) engineered to support Tier-1 triage (`AGC-011`–`AGC-100`) |
+| [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md) | Custom Wazuh SOC Operations Dashboard & Tier-3 detection rules (`100110`–`100128`) engineered to support Tier-1 triage (`AGC-011`–`AGC-100`) |
+| [`VMS/README.md`](VMS/README.md) | Complete host hardware baseline (`Ryzen 7 9700X` / `64 GB RAM`), 10-VM resource allocation matrix, official ISO download links, local directory structure & 18 golden snapshots |
 | [`scenarios/00-index.md`](scenarios/00-index.md) | Flat 100-scenario index with verdict and confidence distributions |
 | [`attack-navigator-layer.json`](attack-navigator-layer.json) | Merged ATT&CK coverage heatmap (91 technique–tactic pairs, 83 distinct techniques, 12 tactics) |
 
@@ -676,7 +679,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 
 ## Lab Virtualization & Infrastructure
 
-The entire Ashford Grove SOC environment is deployed on-premises using **Oracle VirtualBox**, featuring an enterprise-grade multi-tier network topology with isolated virtual segments (`LAN-NET`, `DMZ-NET`, `SOC-NET`, and `EXT-SIM-NET`) routed through an OPNsense perimeter firewall:
+The entire Ashford Grove SOC environment is deployed on-premises using **Oracle VirtualBox 7.2.8** (`AMD Ryzen 7 9700X`, `64 GB DDR5`, `10` VMs across `4` isolated internal networks routed through `OPNsense-FW`). For complete per-VM CPU/RAM/disk partitioning, official ISO download links, and golden snapshot governance, see **[`VMS/README.md`](VMS/README.md)**:
 
 <p align="center">
   <img alt="Ashford Grove VirtualBox Lab Environment" src="assets/virtualbox-lab-environment.jpg" width="95%">
