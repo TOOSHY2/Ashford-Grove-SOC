@@ -127,8 +127,8 @@ All 100 scenarios (AGC-001 – AGC-100), by ID. Verdict and confidence are copie
 
 | Level | Count |
 |---|---:|
-| Critical | 26 |
-| High | 57 |
-| Medium | 11 |
+| Critical | 32 |
+| High | 52 |
+| Medium | 10 |
 | Not rated — threat hunts report a hypothesis outcome, not a confidence level | 6 |
 | **Total** | **100** |

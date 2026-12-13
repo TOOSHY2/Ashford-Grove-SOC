@@ -254,10 +254,10 @@ Scenario **AGC-085** (*False Positive: Off-Hours Service Account Logon*) represe
 [TICKET HANDOVER: TIER 1 -> TIER 2]
 Ticket ID       : INC-AGC-008
 Severity / Pri  : CRITICAL (P1 - Domain Credential Compromise)
-Triage Verdict  : True Positive (Confirmed Password Exfiltration)
+Triage Verdict  : True Positive (Password Exfiltration)
 Assigned Analyst: Ali (TOOSHY2) | Shift UTC: 2026-11-30
 Target Scope    : COMPROMISED-01 (10.10.10.103) \ michael.chen
-Adversary Infra : EXT-ATTACKER-SIM (10.10.40.10:80) /portal-login
+Adversary Infra : EXT-ATTACKER-SIM (10.10.40.10:80)
 
 [INCIDENT SUMMARY]
 Adversary delivered an urgent IT-themed password expiration
@@ -267,7 +267,7 @@ credentials to adversary credential harvester (10.10.40.10).
 
 [TRIAGE EVIDENCE]
 • Phish Pretext : Urgent 24h password expiration notice.
-• Lure URL      : http://10.10.40.10/portal-login?action=reset...
+• Lure URL      : http://10.10.40.10/portal-login?action=reset
 • Browser Run   : Microsoft Edge navigated to external IP.
 • Firewall Log  : OPNsense Live View confirmed LAN egress pass.
 • Attacker Sink : Confirmed cleartext capture of Soclab24 pass.

@@ -37,7 +37,7 @@ Ten virtual machines across four network zones, each zone on its own dedicated O
 Legend   ═══ untrusted boundary   ─── zone boundary   → the one permitted inbound-to-attacker flow
 ```
 
-The root [`README.md`](../README.md) renders the same topology as a Mermaid diagram.
+The root [`README.md`](../README.md) renders the same topology as a minimalist vector SVG ([`assets/lab-topology.svg`](../assets/lab-topology.svg)).
 
 ## Zones
 | Zone | Subnet | Gateway | Trust |

@@ -15,14 +15,14 @@ To support rapid, structured Tier-1/Tier-2 triage on **`WAZUH-SIEM-01` (`10.10.3
 
 | Component | Artifact in Repository | Live Deployment Target | Purpose |
 |:---|:---|:---|:---|
-| **Custom Wazuh Detection Rules** | [`local_rules.xml`](wazuh-detection-engineering/local_rules.xml) | `WAZUH-SIEM-01:/var/ossec/etc/rules/local_rules.xml` | Elevates high-signal Sysmon (`EID 1, 11, 13`) and Windows Event (`EID 1102`) telemetry into MITRE ATT&CK-tagged alerts (Levels `9–13`). |
+| **Custom Wazuh Detection Rules** | [`local_rules.xml`](wazuh-detection-engineering/local_rules.xml) | `WAZUH-SIEM-01:/var/ossec/etc/rules/local_rules.xml` | Elevates high-signal Sysmon (`EID 1, 11, 13`), TaskScheduler (`EID 106`), Defender (`EID 1116/1117`), and Security (`EID 1102`) telemetry into MITRE ATT&CK-tagged alerts (Levels `9–13`). |
 | **SOC Operations Dashboard** | [`ashford-grove-soc-dashboard.ndjson`](wazuh-detection-engineering/ashford-grove-soc-dashboard.ndjson) | OpenSearch Dashboards `2.19.5` (`https://10.10.30.10/app/dashboards#/view/agc-soc-tier1-operations-dashboard`) | Unified 9-panel Tier-1/Tier-2 command center with 15-second auto-refresh for KPI tracking, severity timelines, MITRE breakdown, and live Sysmon triage. |
 
 ---
 
 ## 2. Custom Detection Rules Reference (`local_rules.xml`)
 
-All pre-existing Phase-2 phishing rules (`100001`, `100022`, `100004`, `100005`) were preserved intact. Eleven new Tier-3 detection rules (`100110`–`100120`) were authored under group `local,ashford_grove_soc,execution,sysmon,`, validated via `/var/ossec/bin/wazuh-analysisd -t` with zero syntax errors, and activated on `wazuh-manager`:
+All pre-existing Phase-2 phishing rules (`100001`, `100022`, `100004`, `100005`) were preserved intact. Nineteen new Tier-3 detection rules (`100110`–`100128`) were authored under group `local,ashford_grove_soc,execution,sysmon,`, validated via `/var/ossec/bin/wazuh-analysisd -t` with zero syntax errors, and activated on `wazuh-manager`:
 
 | Rule ID | Severity | Detection Logic | MITRE ATT&CK | Primary Scenarios |
 |:---:|:---:|:---|:---|:---|
@@ -54,11 +54,11 @@ The dashboard **`Ashford Grove SOC — Tier-1 Execution & Alert Triage Operation
 
 | Row | Panel Title | Visualization Type | Operational Value for Tier-1 Analyst |
 |:---:|:---|:---|:---|
-| **1** | `AGC — Total SIEM Alerts` | Metric KPI | Total ingested alert volume in selected time range. |
+| **1** | `AGC — Actionable Alerts (Level >= 7)` | Metric KPI | Noise-tuned actionable alert count (filters routine Level 3–6 Windows logon/service noise). |
 | **1** | `AGC — High & Critical Alerts (Level >= 10)` | Metric KPI | Immediate count of actionable high-severity detections. |
-| **1** | `AGC — Custom Tier-3 Rules Triggered` | Metric KPI | Tracks hits on custom `ashford_grove_soc` rules (`100110`–`100120`). |
-| **1** | `AGC — Sysmon Execution Events` | Metric KPI | Real-time count of `sysmon_event1` / `agc_execution` activity. |
-| **2** | `AGC — Alert Volume Over Time by Severity` | Stacked Histogram | Spots sudden attack bursts and correlates timestamps across scenarios. |
+| **1** | `AGC — Custom Tier-3 Rules Triggered` | Metric KPI | Tracks hits on custom `ashford_grove_soc` rules (`100110`–`100128`). |
+| **1** | `AGC — Execution Detections (AGC-011..018)` | Metric KPI | Real-time count of `agc_execution` detections across Category `02-execution`. |
+| **2** | `AGC — Actionable Alert Volume Over Time` | Stacked Histogram | Spots sudden attack bursts (`Level >= 7`) and correlates timestamps across scenarios. |
 | **2** | `AGC — MITRE ATT&CK Techniques Triggered` | Donut Chart | Instant breakdown of active ATT&CK technique IDs (`rule.mitre.id`). |
 | **3** | `AGC — Top Fired Detection Rules` | Data Table | Ranks top `rule.id`, `rule.description`, and `rule.level` by hit count. |
 | **3** | `AGC — Alerts by Monitored Endpoint (Agent)` | Horizontal Bar | Identifies which host (`COMPROMISED-01`, `AD-DC-01`) is generating alerts. |
@@ -69,7 +69,7 @@ The dashboard **`Ashford Grove SOC — Tier-1 Execution & Alert Triage Operation
 ## 4. How to Access & Reproduce
 
 1. **Direct Access in Lab (`MGMT-GUI-TEMP` Firefox):**
-   * Log in to Wazuh Dashboard (`https://10.10.30.10`) with `admin` / `Soclab24.`.
+   * Log in to Wazuh Dashboard (`https://10.10.30.10`) using your lab analyst credentials (`admin` / `<LAB_DASHBOARD_PASSWORD>`).
    * Open the hamburger menu (`☰`) ➔ **Explore** ➔ **Dashboards** ➔ **`Ashford Grove SOC — Tier-1 Execution & Alert Triage Operations`**, or navigate directly to:
      `https://10.10.30.10/app/dashboards#/view/agc-soc-tier1-operations-dashboard`
 2. **Re-importing on a Fresh Wazuh Instance:**

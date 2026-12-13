@@ -30,7 +30,7 @@
 | **SIEM & Custom Rules** | `WAZUH-SIEM-01` (`10.10.30.10`) — Rules **`100113` (Lvl 12)** & **`100123` (Lvl 13 Evasion Hardening)** |
 | **Triage Verdict** | **True Positive (Confirmed Multi-Vector Encoded PowerShell, `-enco` Bypass Hardening & Stage-2 Pull)** |
 | **Triage Confidence** | **Critical** (`100%` precision — `0` FP on benign control, exact 5-tuple correlation across Sysmon EID 1/3, OPNsense `srcport 65400`, Wazuh, and Kali `http.log`) |
-| **False Positive Twin** | [`AGC-081`](../../14-false-positive/AGC-081-encoded-powershell-backup/README.md) (*Encoded PowerShell: Legitimate Scheduled Backup*) |
+| **False Positive Twin** | [`AGC-081`](../../14-false-positive/AGC-081-encoded-ps-backup/README.md) (*Encoded PowerShell: Legitimate Scheduled Backup*) |
 | **MITRE Navigator Layer** | [`AGC-013.json`](../../../MITRE-Mapping/layers/AGC-013.json) |
 | **Kill-Chain Context** | ◀ [`AGC-012`](../AGC-012-office-spawns-powershell/README.md) (Office Spawns PowerShell) · ▶ [`AGC-014`](../AGC-014-executable-from-temp/README.md) (Executable From Temp) |
 
@@ -179,7 +179,7 @@ Auditing **Wazuh ➔ Server Management ➔ Rules ➔ `local_rules.xml`** (`17:44
 
 Seeing `-EncodedCommand` alone is **never sufficient to declare a breach** — legitimate IT platforms (SCCM/ConfigMgr, Azure DevOps, scheduled backup jobs) use Base64 encoding to preserve complex quoting across shells. Analysts must **always decode the blob and inspect execution context** before escalating:
 
-| Triage Dimension | `AGC-013` — True Positive (This Case) | [`AGC-081`](../../14-false-positive/AGC-081-encoded-powershell-backup/README.md) — False Positive Twin |
+| Triage Dimension | `AGC-013` — True Positive (This Case) | [`AGC-081`](../../14-false-positive/AGC-081-encoded-ps-backup/README.md) — False Positive Twin |
 |:---|:---|:---|
 | **Decoded Payload** | `Invoke-WebRequest` pulling Stage-2 from external IP `10.10.40.10` + writing to `C:\Windows\Temp\` | Internal scheduled backup routine targeting sanctioned corporate storage |
 | **Flag / Obfuscation Style** | Abbreviated evasion flag (`-enco`) + inline `IEX` + `FromBase64String` | Standard `-EncodedCommand` generated deterministically by backup orchestrator |

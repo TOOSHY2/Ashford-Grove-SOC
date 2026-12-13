@@ -220,7 +220,7 @@ Ticket ID       : INC-AGC-001
 Severity / Pri  : HIGH (P2)
 Triage Verdict  : True Positive (Credential Harvesting)
 Assigned Analyst: Ali (TOOSHY2) | Shift UTC: 2026-09-21 22:15
-Target Scope    : COMPROMISED-HOST-01 (10.10.10.103) \ michael.chen
+Target Scope    : COMPROMISED-01 (10.10.10.103) \ michael.chen
 Adversary IoC   : 10.10.40.10:80 | ashford-grove-support.local
 
 [INCIDENT SUMMARY]

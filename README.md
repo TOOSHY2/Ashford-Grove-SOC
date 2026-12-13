@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Ashford Grove Capital — SOC L1 Detection &amp; Investigation Portfolio. One breach, one hundred cases, every verdict evidenced. 100/100 scenarios documented, 91 ATT&amp;CK technique–tactic pairs, 12/12 tactics evidenced." width="100%">
+  <img src="assets/banner.svg" alt="Ashford Grove Capital — SOC L1 Detection &amp; Investigation Portfolio. One breach, one hundred cases, every verdict evidenced. 100/100 scenarios documented, 94 ATT&amp;CK technique–tactic pairs, 12/12 tactics evidenced." width="100%">
 </p>
 
 <h1 align="center">Ashford Grove Capital</h1>
@@ -253,7 +253,7 @@ Field-by-field guide: [`docs/03-scenario-template.md`](docs/03-scenario-template
 | `AGC-012` | [Office Application Spawns PowerShell](scenarios/02-execution/AGC-012-office-spawns-powershell/README.md) | True Positive | Critical |
 | `AGC-013` | [Encoded PowerShell Command](scenarios/02-execution/AGC-013-encoded-powershell/README.md) | True Positive | Critical |
 | `AGC-014` | [Executable Launched From a Temp Directory](scenarios/02-execution/AGC-014-executable-from-temp/README.md) | True Positive | Critical |
-| `AGC-015` | [Signed Binary Proxy Execution (rundll32)](scenarios/02-execution/AGC-015-signed-binary-proxy/README.md) | True Positive | Critical |
+| `AGC-015` | [Signed Binary Proxy Execution (rundll32 / certutil / regsvr32)](scenarios/02-execution/AGC-015-signed-binary-proxy/README.md) | True Positive | Critical |
 | `AGC-016` | [WMI-Based Local Process Creation](scenarios/02-execution/AGC-016-wmi-process-creation/README.md) | True Positive | Critical |
 | `AGC-017` | [Task-Triggered Suspicious Execution](scenarios/02-execution/AGC-017-task-triggered-execution/README.md) | True Positive | Critical |
 | `AGC-018` | [EICAR Safe Detection Test](scenarios/02-execution/AGC-018-eicar-detection-test/README.md) | Pipeline Pass | Critical |
@@ -435,7 +435,7 @@ Every scenario was run against live VirtualBox lab infrastructure — Wazuh SIEM
 | **Lifecycle** | 12 (Phishing → Impact & Recovery) | 76 | 70 True Positive · 3 True Positive, qualified (probable / conditional) · 1 Pipeline Pass · 1 Triage Complete · 1 Recovery Complete |
 | **Capstone** | 1 (Full Attack Chain) | 4 | 4 True Positive, multi-phase |
 | **Judgment** | 3 (FP · Hunting · Insider) | 20 | 8 False Positive / Benign · 3 hunts confirmed, 3 refuted for lack of data · 5 confirmed insider violations · 1 access control working |
-| **Confidence** | | 100 | **29 Critical · 54 High · 11 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
+| **Confidence** | | 100 | **32 Critical · 52 High · 10 Medium** · 6 hunts report a hypothesis outcome rather than a confidence level |
 
 **Master heatmap:** [`attack-navigator-layer.json`](attack-navigator-layer.json) — single source of truth at the repository root; import directly into [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 **Per-scenario layers:** [`MITRE-Mapping/layers/`](MITRE-Mapping/layers/) — 99 layers, one per scenario except AGC-076 (recovery closure, no technique); six of them carry no technique because the scenario is a pipeline test or a policy-based insider case.
@@ -487,10 +487,12 @@ Phase-two progress is counted strictly from completed hand-executed reports back
 
 | Source | Events captured | Role |
 |---|---|---|
-| Sysmon (SwiftOnSecurity config) | EID 1, 11, 13, 19–22 | Primary host telemetry |
-| Windows Security Log | EID 4624, 4625, 4698, 4732, 1102 | Authentication and audit |
-| Windows Defender | Real-time detection, Tamper Protection | Endpoint protection |
-| journalctl / auditd (Linux) | sudo, SSH, service events | Linux host telemetry |
+| Wazuh SIEM / EDR (`10.10.30.10`) | Custom Tier-3 Rules (`100001`–`100128`) & 9-panel SOC Dashboard | Real-time SIEM alerting, MITRE mapping & Tier-1 triage |
+| Sysmon (SwiftOnSecurity config) | EID 1, 3, 11, 13, 19–22 | Primary Windows endpoint telemetry |
+| Windows Security & Operational Logs | Security `4624/4625/4698/4732/1102` · TaskScheduler `106/110/200/201` · WMI `5857` | Authentication, task COM bypass & WMI attribution |
+| Windows Defender (`Operational`) | EID `1116`, `1117`, `5001`, `5013` (forwarded live to Wazuh `100128`) | Endpoint AV detection, quarantine SLA & tamper monitoring |
+| OPNsense Firewall (`10.10.10.1`) | Per-rule 5-tuple flow logs (`P14-RuleA`, LAN/DMZ/SOC/EXT) | Perimeter enforcement & exact `srcport` network correlation |
+| journalctl / auditd (Linux) | sudo, SSH, service events, Kali HTTP/DNS/SMTP sink logs | Linux host & adversary-side telemetry |
 
 </details>
 
@@ -506,7 +508,9 @@ Phase-two progress is counted strictly from completed hand-executed reports back
 - Admin shares (`C$`) blocked between lab endpoints
 - DMZ-LINUX-01 Guest Additions at RunLevel 0
 
-Each constraint is recorded in the affected scenario's Investigation section, with the workaround used and its effect on detection fidelity. Three threat hunts (AGC-091 – AGC-093) end with the hypothesis refuted for lack of data rather than a manufactured finding.
+Each constraint is recorded in the affected Phase-1 scenario's Investigation section, with the workaround used and its effect on detection fidelity. Three threat hunts (AGC-091 – AGC-093) end with the hypothesis refuted for lack of data rather than a manufactured finding.
+
+> **Phase-2 Remediation Update (`AGC-011` – `AGC-018`):** Live Wazuh SIEM indexing, OpenSearch Dashboards (`10.10.30.10`), custom Tier-3 rules (`100110`–`100128`), and `Windows Defender/Operational` + `TaskScheduler/Operational` EventChannel forwarding were fully restored and validated in Phase 2 (see [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md)).
 
 </details>
 
@@ -632,7 +636,7 @@ All simulation is confined to lab-owned systems. **No live malware, no real phis
 | [`docs/01-architecture.md`](docs/01-architecture.md) | Zones, IPs, hosts, firewall rules, box-drawing topology |
 | [`docs/02-attack-narrative.md`](docs/02-attack-narrative.md) | The breach story and the reasoning behind scenario numbering and execution order |
 | [`docs/03-scenario-template.md`](docs/03-scenario-template.md) | Field-by-field guide to the scenario format, chain notation, structural variants |
-| [`docs/04-detection-tuning-log.md`](docs/04-detection-tuning-log.md) | Detection rules tuned after false positives (empty until a false positive produces a real rule change) |
+| [`docs/04-detection-tuning-log.md`](docs/04-detection-tuning-log.md) | Auditable log of live SIEM rule, dashboard, and hunt tuning decisions (`AGC-011`–`AGC-018` + FP track) |
 | [`docs/05-wazuh-soc-dashboard-and-rules.md`](docs/05-wazuh-soc-dashboard-and-rules.md) | Custom Wazuh SOC Operations Dashboard & Tier-3 detection rules (`100110`–`100128`) engineered to support Tier-1 triage (`AGC-011`–`AGC-100`) |
 | [`VMS/README.md`](VMS/README.md) | Complete host hardware baseline (`Ryzen 7 9700X` / `64 GB RAM`), 10-VM resource allocation matrix, official ISO download links, local directory structure & 18 golden snapshots |
 | [`scenarios/00-index.md`](scenarios/00-index.md) | Flat 100-scenario index with verdict and confidence distributions |

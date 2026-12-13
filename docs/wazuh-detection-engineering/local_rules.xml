@@ -4,7 +4,7 @@
                under architectural direction and review by Ali (TOOSHY2).
   Deployed to: WAZUH-SIEM-01 (/var/ossec/etc/rules/local_rules.xml)
   Scope: Preserves Phase-2 Phishing rules (100001-100022) and adds Execution,
-         Persistence, and Defense Evasion detections (100110-100120) for
+         Persistence, and Defense Evasion detections (100110-100128) for
          Tier-1/Tier-2 triage across AGC-011 through AGC-100.
 -->
 

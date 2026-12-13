@@ -245,9 +245,9 @@ Inspection of `Firewall → Log Files` on `10.10.10.1` isolated the outbound ent
 [TICKET HANDOVER: TIER 1 -> TIER 2]
 Ticket ID       : INC-AGC-002
 Severity / Pri  : HIGH (P2)
-Triage Verdict  : True Positive (Homoglyph Phishing & Cred Harvest)
+Triage Verdict  : True Positive (Homoglyph Cred Harvest)
 Assigned Analyst: Ali (TOOSHY2) | Shift UTC: 2026-09-25 15:49
-Target Scope    : COMPROMISED-HOST-01 (10.10.10.103) \ michael.chen
+Target Scope    : COMPROMISED-01 (10.10.10.103) \ michael.chen
 Adversary IoC   : 10.10.40.10:80 | ashfordgr0ve.local
 
 [INCIDENT SUMMARY]
@@ -257,17 +257,17 @@ queried lookalike domain (NXDOMAIN) and submitted corporate
 credentials to harvesting portal at 10.10.40.10/portal-login.
 
 [TRIAGE EVIDENCE]
-• Email Artifact   : Raw .eml confirms homoglyph ashfordgr0ve.local.
-• DNS Telemetry    : Sysmon EID 22 captured NXDOMAIN (status 9003).
-• SIEM Detection   : Custom Wazuh rule 100022 authored for DNS monitoring.
-• Perimeter Log    : OPNsense LAN pass confirms outbound TCP/80 flow.
-• Network Telemetry: Zeek http.log confirms HTTP 200 GET & login POST.
+• Email Artifact: Raw .eml confirms ashfordgr0ve.local spoof.
+• DNS Telemetry : Sysmon EID 22 logged NXDOMAIN (status 9003).
+• SIEM Detection: Custom Wazuh rule 100022 added for DNS EID 22.
+• Perimeter Log : OPNsense LAN pass confirms outbound TCP/80.
+• Zeek HTTP Log : Confirmed HTTP 200 GET & credential POST.
 
 [ACTION ITEMS FOR TIER 2]
-[ ] Force AD password reset & revoke Kerberos TGT for michael.chen.
-[ ] Instate DNS sinkhole (0.0.0.0) for ashfordgr0ve.local on Unbound.
+[ ] Force AD password reset & revoke michael.chen Kerberos TGT.
+[ ] Sinkhole ashfordgr0ve.local (0.0.0.0) on Unbound DNS.
 [ ] Deploy perimeter drop rule for 10.10.40.10 on OPNsense.
-[ ] Sweep mail server for additional recipients of ashfordgr0ve lures.
+[ ] Sweep mail server for other ashfordgr0ve.local recipients.
 ```
 
 ---

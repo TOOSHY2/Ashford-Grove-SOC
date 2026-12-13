@@ -241,27 +241,27 @@ Ticket ID       : INC-AGC-003
 Severity / Pri  : CRITICAL (P1 - Confirmed Credential Theft)
 Triage Verdict  : True Positive (Active Credential Harvesting)
 Assigned Analyst: Ali (TOOSHY2) | Shift UTC: 2026-10-03 14:44
-Target Scope    : COMPROMISED-HOST-01 (10.10.10.103) \ michael.chen
+Target Scope    : COMPROMISED-01 (10.10.10.103) \ michael.chen
 Adversary IoC   : 10.10.40.10:80 | Fake Acme Portal
 
 [INCIDENT SUMMARY]
-Adversary executed spearphishing campaign impersonating IT Helpdesk
-(helpdesk@ashfordgrove.local) targeting employee michael.chen with
-fake invoice document pretext. Victim browsed to 10.10.40.10/portal-login
-and submitted Active Directory domain credentials in plaintext HTTP.
+Adversary ran spearphishing impersonating IT Helpdesk
+(helpdesk@ashfordgrove.local) against michael.chen with a
+fake invoice lure. Victim visited 10.10.40.10/portal-login
+and submitted Active Directory credentials in cleartext HTTP.
 
 [TRIAGE EVIDENCE]
-• Wire Sniffing    : tcpdump intercepted cleartext username & password.
-• Attacker Storage : captured-creds.log recorded harvest at 14:08:36Z.
-• Network Telemetry: Zeek http.log confirmed POST /login (HTTP 200).
-• Firewall Egress  : OPNsense logged permitted flow via rule P14-RuleA.
-• SIEM Telemetry   : Wazuh captured host execution around 14:08:56Z.
+• Wire Sniffing : tcpdump captured cleartext user & password.
+• Attacker Sink : captured-creds.log recorded post 14:08:36Z.
+• Zeek HTTP Log : Confirmed POST /login (HTTP 200 response).
+• Firewall Log  : OPNsense logged egress via rule P14-RuleA.
+• SIEM Telemetry: Wazuh captured host activity at 14:08:56Z.
 
 [ACTION ITEMS FOR TIER 2]
-[X] Revoke all active Kerberos TGTs & reset password for michael.chen.
-[X] Block 10.10.40.10 on OPNsense WAN/LAN perimeter interfaces.
-[ ] Audit Active Directory logs for any anomalous logon events.
-[ ] Implement Zeek NIDS signature for plaintext credential POSTs.
+[X] Revoke Kerberos TGTs & reset michael.chen AD password.
+[X] Block 10.10.40.10 on OPNsense WAN/LAN perimeter rules.
+[ ] Audit Active Directory logs for anomalous logon events.
+[ ] Add Zeek NIDS signature for cleartext credential POSTs.
 ```
 
 ---
